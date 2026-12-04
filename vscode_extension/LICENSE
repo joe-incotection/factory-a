@@ -1,21 +1,55 @@
-MIT License
+Factory-A Commercial Software License (v0.8.0+)
+Copyright (c) 2026 Incotection. All rights reserved.
 
-Copyright (c) 2026 Incotection
+This software and accompanying documentation ("Factory-A") are proprietary
+commercial software owned by Incotection. Factory-A v0.8.0 and later releases
+are NOT licensed under the MIT License.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. 60-DAY FREE PREVIEW
+   You are granted a limited, non-exclusive, non-transferable, revocable
+   license to install and use Factory-A free of charge for sixty (60) days
+   from initial activation for evaluation and development use ("Free Preview").
+   - No payment card is required during the Free Preview.
+   - There is NO automatic billing, NO automatic subscription conversion, and
+     NO retroactive charge when the Free Preview ends.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. PAID SUBSCRIPTION (AFTER FREE PREVIEW)
+   Continued use of Factory-A verification jobs after the 60-day Free Preview
+   requires an active paid subscription (Founding Rate: $9.90 USD/month,
+   subject to published terms at https://incott.dev).
+   - You may register your email at https://incott.dev during the Free Preview
+     to lock in the Founding Rate and receive advance expiration reminders.
+   - Automatic recurring billing begins ONLY if and when you voluntarily
+     complete checkout after billing opens, and may be canceled at any time.
+   - If your Free Preview or subscription expires, new verification jobs are
+     paused; all of your source code, specifications, receipts, and existing
+     reports remain fully readable on your machine.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. PRIVACY & LOCAL EXECUTION
+   Factory-A runs locally on your machine. Your source code and reports are
+   not uploaded to the license service. License verification transmits only
+   a product identifier and a one-way SHA-256 hash of a device identifier.
+
+4. RESTRICTIONS
+   You may NOT:
+   (a) redistribute, resell, sublicense, rent, or host Factory-A as a service
+       for third parties without prior written permission from Incotection;
+   (b) remove, alter, or bypass license notices, verification receipts, or
+       license admission checks;
+   (c) misrepresent quality-only check output as certified production approval.
+
+5. HISTORICAL NOTICE
+   Earlier archival commits tagged/published at or before v0.7.1 in public git
+   history remain subject to the notice originally published with those
+   historical commits. All additions, multi-language gates, plugin contracts,
+   bridges, packaging, and updates from v0.8.0 onward are governed exclusively
+   by this Commercial Software License.
+
+6. DISCLAIMER OF WARRANTY
+   FACTORY-A IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, AND NONINFRINGEMENT. A PASS RESULT COVERS ONLY THE
+   DECLARED CHECKS AND FINITE CASES EXECUTED; IT IS NOT A GUARANTEE OF
+   ZERO DEFECTS OR COMPLETE SECURITY.
+
+Contact & Licensing: https://incott.dev

@@ -1,10 +1,12 @@
 {
   "name": "factory-a",
   "displayName": "Factory-A — Verified AI Coding",
-  "description": "AI coding that doesn't fall apart at scale. Every change is verified, not trusted: it must pass a deterministic gate (tests + replay + no hallucinated names) before it ships — with a tamper-evident receipt.",
-  "version": "0.7.1",
+  "description": "Contract-driven AI coding, multi-language quality gates (Python/JS/TS/Go/Rust/SQL/JSON/YAML), custom plugin SDK, MCP server, and deterministic receipts. 60-Day Free Preview.",
+  "version": "0.8.0",
   "publisher": "i1980200888",
   "icon": "icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://incott.dev",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -15,8 +17,10 @@
   ],
   "keywords": [
     "ai",
+    "mcp",
     "verification",
     "code quality",
+    "multi-language",
     "hallucination",
     "gate",
     "reliability"
@@ -25,6 +29,16 @@
   "main": "./extension.js",
   "contributes": {
     "commands": [
+      {
+        "command": "factory-a.discoverLanguages",
+        "title": "Factory-A: Discover Languages & Toolchains",
+        "category": "Factory-A"
+      },
+      {
+        "command": "factory-a.languageQualityCheck",
+        "title": "Factory-A: Run Multi-Language Quality Check",
+        "category": "Factory-A"
+      },
       {
         "command": "factory-a.verify",
         "title": "Factory-A: Verify Folder (full gate)",
@@ -44,6 +58,11 @@
         "command": "factory-a.showMcpSetup",
         "title": "Factory-A: Show MCP Server Setup (any AI client)",
         "category": "Factory-A"
+      },
+      {
+        "command": "factory-a.openOnboarding",
+        "title": "Factory-A: Open Onboarding & Pricing Guide",
+        "category": "Factory-A"
       }
     ],
     "configuration": {
@@ -52,12 +71,12 @@
         "factory-a.home": {
           "type": "string",
           "default": "",
-          "description": "Path to the factory_a_pkg folder (the engine). If empty, uses the FACTORY_A_HOME environment variable."
+          "description": "Path to the Factory-A engine folder. If empty, uses FACTORY_A_HOME or the bundled engine."
         },
         "factory-a.pythonPath": {
           "type": "string",
           "default": "python",
-          "description": "Python executable used to run the gate."
+          "description": "Python executable used to run Factory-A gates and multi-language checks."
         },
         "factory-a.profile": {
           "type": "string",

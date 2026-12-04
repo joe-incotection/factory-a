@@ -1,28 +1,32 @@
 #!/usr/bin/env python3
-"""Factory-A MCP Server — verify AI-generated code with a deterministic
-gate + persistent knowledge graph. Works with any MCP client (Claude
-Desktop, Cursor, Claude Code, Codex CLI, ...).
+"""Factory-A MCP Server (v0.8.0) — deterministic contract gates, multi-language
+quality gates & foreign JSON-stdio bridges, and persistent knowledge graph.
+Works with any MCP client (Claude Code, Claude Desktop, Cursor, Codex CLI,
+Antigravity, ...).
 
-Tools (6, all execute real side effects — no prompt wrappers):
+Tools (9, all execute real side effects — no prompt wrappers):
 
-  factory_a_run_gate    — subprocess run_gate.py; verdict + tail
-  memory_map_pack       — read past knowledge nodes as context packet
-  memory_map_validate   — schema check on the workspace's memory map
-  memory_map_save       — append a new YAML node (append-only, auto-id)
-  worker_deepseek       — delegate to DeepSeek (cheap worker)
-  worker_kimi           — delegate to Kimi/Moonshot (long-context worker)
+  factory_a_language_discover — bounded read-only workspace discovery
+  factory_a_language_check    — disposable-copy multi-language quality gate
+  factory_a_language_prepare  — hash-bound json-stdio-v1 foreign bridge setup
+  factory_a_run_gate          — subprocess run_gate.py; verdict + tail
+  memory_map_pack             — read past knowledge nodes as context packet
+  memory_map_validate         — schema check on the workspace's memory map
+  memory_map_save             — append a new YAML node (append-only, auto-id)
+  worker_deepseek             — delegate to DeepSeek (cheap worker)
+  worker_kimi                 — delegate to Kimi/Moonshot (long-context worker)
 
 Register in your MCP client:
 
     {"mcpServers": {"factory-a": {
         "command": "python",
-        "args": ["<absolute path>/factory_a_pkg/mcp_server/server.py"]
+        "args": ["<absolute path>/mcp_server/server.py"]
     }}}
 
 Env vars (put in .env next to this file — see .env.example):
     DEEPSEEK_API_KEY    — required for worker_deepseek
     MOONSHOT_API_KEY    — required for worker_kimi
-    FACTORY_A_HOME      — optional override for factory_a_pkg root
+    FACTORY_A_HOME      — optional override for Factory-A root
 """
 from __future__ import annotations
 
@@ -570,6 +574,12 @@ def worker_kimi(prompt: str, system: str = "",
         timeout=timeout, json_mode=json_mode, temperature=1.0,
         max_tokens=max_tokens,
     )
+
+
+# ═════════════════════ Multi-language quality gates & bridge ═════════
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from gate_plugins.mcp_api import register as register_language_gates
+register_language_gates(mcp)
 
 
 # ═════════════════════ Entry ══════════════════════════════════════════

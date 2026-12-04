@@ -1,84 +1,58 @@
-# Factory-A · Quickstart (5 minutes to your first Verified ✓)
+# Factory-A Quickstart (v0.8.0)
 
-Prove Factory-A works end-to-end on a tiny module before you install anything else.
+New to Factory-A? See the full step-by-step checklist in **[ONBOARDING.md](ONBOARDING.md)**.
 
-## Which path should I use?
+## 1. Install Dependencies
 
-- **A — Try the demo:** follow the commands below.
-- **B — Existing code without a spec pack:** start with
-  `python run_gate.py "<your-module-folder>" --halonly` (Python pre-check only),
-  then draft and owner-review a spec pack before full verification.
-- **C — New code:** adapt the five-file template in `examples/safe_stats/`,
-  review the contract, then build and run the full gate.
+Requires Python 3.10+ on `PATH`:
 
-Factory-A is a contract verifier, not a magic scanner: **no spec means no full
-certification**. See [the complete onboarding flow](README.md#which-path-should-i-use).
-
-## Prereq
-- Python 3.10+ on PATH
-- `pip install pytest pyyaml`
-
-## Run the bundled example (no install needed)
-
+```bash
+python -m pip install pytest pyyaml jsonschema mcp
 ```
-git clone https://github.com/joe-incotection/factory-a
-cd factory-a
+
+## 2. Run the Included Contract Demo
+
+```bash
 python run_gate.py examples/safe_stats --profile general
 ```
 
-Expected tail (last 3 lines):
-```
-[receipt] Decision_Receipt written -> examples/safe_stats/receipts/Decision_Receipt_<id>.json
-=== VERDICT: PASS (report: examples/_safe_stats_gate_report.json) ===
-```
+- Output: `PASS`
+- Report: `examples/_safe_stats_gate_report.json`
+- Receipt: `examples/safe_stats/receipts/`
 
-That was: `safe_stats` module went through the deterministic gate (no hallucinated names → tests 100% → replay-deterministic) and a signed receipt was written. Open the receipt JSON — that's the proof this run produced.
+## 3. Run Multi-Language Discovery & Quality Gates
 
-## Register the MCP server with your AI client (2 minutes)
+Pass an explicit absolute path (relative paths are rejected by design):
 
-Pick your client:
+```python
+import json
+from pathlib import Path
+from gate_plugins import discover, check
 
-```
-python install.py cursor --write             # merges into ~/.cursor/mcp.json (with .bak)
-python install.py claude-desktop-win --write # or -mac
-python install.py claude-code --write
-python install.py codex                      # prints TOML — paste manually
-```
-
-Restart the client → 6 tools appear:
-- `factory_a_run_gate`
-- `memory_map_pack` / `memory_map_validate` / `memory_map_save`
-- `worker_deepseek` / `worker_kimi` (need API keys in `mcp_server/.env`)
-
-## Try it on your own project
-
-```
-# In your project folder, drop the Master Guide
-cp path/to/factory-a/FACTORY_A_START_HERE.md .
-
-# Then in your AI (any client): paste this
-```
-> Read `FACTORY_A_START_HERE.md` and act as my Factory-A Master.
-
-Choose Path B for existing code or C for new code. Your AI drafts the spec pack and golden tests; you review the expected behavior before it adapts or builds the module. When it calls `factory_a_run_gate`, you see **PASS** + a receipt, or **FAIL** + the reason it iterates on.
-
-## Multi-module projects (v0.7+)
-
-Add `depends_on:` in `project_manifest.yaml` and the wiring gates run automatically:
-
-```yaml
-modules:
-  - name: parser
-  - name: analyzer
-    depends_on: [parser]
-  - name: reporter
-    depends_on: [analyzer]
+root = str(Path("examples/js_stats").resolve())
+print(json.dumps(discover(root), indent=2))
+print(json.dumps(check(root, "javascript"), indent=2))
 ```
 
-Now if `analyzer` expects a field `parser` doesn't provide, or imports a function `parser` doesn't export, Factory-A blocks the build before it ships.
+- See [LANGUAGE_GATES.md](LANGUAGE_GATES.md) for all supported languages (`python`, `javascript`, `typescript`, `go`, `rust`, `sql`, `json`, `yaml`) and canonical reason codes.
+- See [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md) to add custom declarative plugins.
 
-## Get feedback / report issues
+## 4. Connect MCP to Your AI Client
 
-- **Issues**: https://github.com/joe-incotection/factory-a/issues
-- **Discussions**: https://github.com/joe-incotection/factory-a/discussions
-- **Website**: https://lxrautomation.com
+Add to Claude Code, Codex CLI, Cursor, Antigravity, or Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "factory-a": {
+      "command": "python",
+      "args": ["<absolute-path-to-repo>/mcp_server/server.py"]
+    }
+  }
+}
+```
+
+## 5. 60-Day Free Preview & Founding Rate
+
+Factory-A v0.8.0 includes a **60-Day Free Preview** (no card, no auto-charge).
+Register your email at **[https://incott.dev](https://incott.dev)** to lock in the **\$9.90/month Founding Rate** and get notified 14 days before your preview ends.

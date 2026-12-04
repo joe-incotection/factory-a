@@ -1,0 +1,24 @@
+Factory-A 60-Day Free Preview & Commercial Terms (v0.8.0)
+
+1. 60-Day Free Preview (No Card Required)
+   Use Factory-A free for 60 days from first activation. No payment card, no
+   automatic charge, and no retroactive billing.
+
+2. Month 3+ Subscription (Founding Rate: $9.90/month)
+   After the 60-day Free Preview ends, continuing to start new verification
+   jobs requires an active paid subscription ($9.90/month Founding Rate).
+   Register your email at https://incott.dev to lock in the Founding Rate and
+   receive a reminder 14 days before your Free Preview ends.
+
+3. No Lock-In on Your Work
+   If your preview or subscription expires, running jobs may finish and all
+   of your source code, specs, memory maps, and existing reports remain
+   100% readable on your machine.
+
+4. Privacy & Offline Lease
+   License checks send only a product ID and a product-specific SHA-256 hash
+   of the machine identifier to https://license.incott.dev/v1/lease. Your
+   source code and reports are never sent to the license service. Signed
+   leases support offline use until lease expiry (up to 30 days per lease).
+
+Register / Pricing / Support: https://incott.dev

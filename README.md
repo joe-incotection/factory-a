@@ -1,128 +1,73 @@
-# Factory-A
+# Factory-A (v0.8.0)
 
-**Let any AI ship code that actually works — deterministic gate + append-only memory.**
+**Build to a contract. Verify work from humans or AI. Keep the evidence.**
 
-Every change is *verified, not trusted*: it must pass a hard-coded gate (no hallucinated names → tests 100% → replay-deterministic) before it ships, with a tamper-evident receipt. What one AI session learns is saved as an append-only YAML knowledge graph — every future session (any vendor) reads it back. Your project's memory is portable, git-friendly, cross-vendor.
+Specs guide the build; deterministic gates check the submitted work. Passing runs produce reports and receipts, multi-language quality gates check polyglot workspaces without mutating your source, and an append-only memory map carries verified knowledge across AI sessions and vendors.
 
-- **Website:** https://lxrautomation.com
+- **Start Here (Onboarding Board):** [ONBOARDING.md](ONBOARDING.md)
+- **Register / Pricing (60-Day Free Preview → \$9.90/mo Founding Rate):** https://incott.dev
 - **VS Code Marketplace:** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
-- **License:** MIT
+- **Multi-Language Gates & Bridges:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
+- **Build a Custom Plugin:** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
+- **License:** [Commercial Software License — 60-Day Free Preview](LICENSE) (see [FREE-PREVIEW.txt](FREE-PREVIEW.txt))
+
+---
+
+## What's New in v0.8.0
+
+1. **Multi-Language Quality Gates (`gate_plugins/`):**
+   - Read-only bounded monorepo discovery (`factory_a_language_discover`) across **Python, JavaScript, TypeScript, Go, Rust, SQL, JSON, and YAML**.
+   - Fail-closed quality checks (`factory_a_language_check`) executed in a **disposable copy** (`shell=False`, offline Go/Rust flags, bounded time & output, Windows Job Object cleanup, source-drift detection, and redacted secret-pattern scanning).
+   - **Declarative Plugin Contract v1** ([CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)) — add custom linters/test runners via validated JSON manifests with structured JUnit / Go-JSON test evidence (exit code `0` with zero tests never passes).
+2. **Finite JSON-Stdio Foreign Bridge (`factory_a_language_prepare`):**
+   - Hash-bound `json-stdio-v1` bridge for **JavaScript, TypeScript, Go, and Rust** modules so real foreign code executes cleanly inside Factory-A's contract & deterministic wiring verification pipeline.
+3. **GitHub Onboarding Board ([ONBOARDING.md](ONBOARDING.md)) & VS Code Extension v0.8.0:**
+   - New VS Code commands for multi-language discovery, quality checks, MCP setup, and onboarding.
+4. **Commercial 60-Day Free Preview Terms:**
+   - Free for **60 days** (no payment card, no automatic charge, no retroactive billing).
+   - **\$9.90/month Founding Rate** after preview — register your email at **[https://incott.dev](https://incott.dev)** to lock in the rate and receive a 14-day advance reminder.
+
+---
+
+## What Factory-A actually does
+
+**AI writes. Humans write. Factory-A verifies.**
+
+Factory-A separates two clear levels of assurance so nothing is ever overstated:
+
+| Level | Tools / Entry | What It Proves |
+| --- | --- | --- |
+| **Multi-Language Quality Gate** (`LANGUAGE_QUALITY_ONLY`) | `factory_a_language_discover`, `factory_a_language_check`, VS Code commands | Syntax, types, schema validation, structured tests (when declared), and redacted secret-pattern scanning in a disposable copy. **Not** full contract certification. |
+| **Contract Gate & Certified Pipeline** | `run_gate.py`, `factory_a_run_gate`, `factory_a_language_prepare` + full spec pack | Contract-pack intake, wiring checks, phantom-name check, M8, Stage2 tests, M7 replay, and Gate-C receipts. **No spec pack, no full gate acceptance.** |
 
 ---
 
 ## Which path should I use?
 
-Factory-A is a **contract verifier, not a magic scanner**. It checks code against
-declared contracts, tests and the selected gate profile. **No spec means no full
-certification.** A PASS is evidence for the checks performed, not a promise of
-zero bugs or proof that the business requirements are correct.
-
-| Your starting point | Choose | What you get |
-|---|---|---|
-| I want to understand Factory-A first | **A — Run the included demo** | A complete example of specs, code, tests and gate evidence |
-| I already have code but no Factory-A spec pack | **B — Lite Gate, then draft a spec pack** | A limited pre-check, then an owner-reviewed contract for full verification |
-| I want to build a new module | **C — Start from a spec-pack template** | Requirements and expected outputs agreed before implementation |
-
-Run the commands below from the Factory-A repository root. The CLI works without
-MCP setup; MCP lets your AI client call the same gate.
-
-### A) Run the included demo
-
-Prerequisite: Python 3.10+ on PATH.
-
-```bash
-python -m pip install pytest pyyaml
-python run_gate.py examples/safe_stats --profile general
-```
-
-Expect a final PASS and a report at `examples/_safe_stats_gate_report.json`.
-Check the receipt message and inspect the generated JSON under
-`examples/safe_stats/receipts/`. Read the example's spec pack alongside its code
-and golden tests to see what the result verifies. See [QUICKSTART.md](QUICKSTART.md).
-
-### B) Check existing code, then generate a spec pack
-
-**Lite Gate** here means the existing `--halonly` pre-check; there is no separate
-`--lite` flag. Point it at your Python module folder:
-
-```bash
-python run_gate.py "<your-module-folder>" --halonly
-python run_gate.py "<your-module-folder>" --halonly --json
-```
-
-This scans Python files for phantom names and syntax diagnostics. It does not run
-tests, check the full contract, verify replay determinism or emit a certification
-receipt. A Lite PASS only means the scanner found no reported offenders; check
-JSON status for SKIP. Non-Python code is outside this pre-check's coverage.
-
-Then give your AI this request:
-
-> Read my existing code and `FACTORY_A_START_HERE.md`. Draft a Factory-A spec pack
-> using `examples/safe_stats/` as the template. Do not modify my code yet. Separate
-> observed behavior from intended requirements; mark uncertain behavior as
-> QUESTIONS. Propose SMART_SPEC, GOLDEN_IO_LOCK, REASON_CODES, INVARIANTS and golden
-> tests. Do not assume the current implementation is correct. Wait for my review
-> of the expected behavior before treating the draft as the contract.
-
-The owner reviews inputs, expected outputs, edge cases and error codes. Resolve
-QUESTIONS and approve the contract, then adapt the code and run the full gate:
-
-```bash
-python run_gate.py "<your-module-folder>" --profile general
-```
-
-Tests need independently justified expected results, not values copied blindly
-from the implementation. AI-generated specs are drafts, not automatic certification.
-
-### C) Build new code the Factory-A way
-
-Use the five files in [examples/safe_stats/](examples/safe_stats/) as a worked
-spec-pack template, guided by [prompts/SPEC_AUTHOR_PROMPT.md](prompts/SPEC_AUTHOR_PROMPT.md).
-Create them in your new module folder, rename SAFE_STATS identifiers for your
-module and replace the example requirements and expected values.
-
-1. Define purpose, public entry point, exact I/O and edge cases in `SMART_SPEC_<M>.md`.
-2. Define schema in `GOLDEN_IO_LOCK_<M>.yaml`, allowed errors in `<M>_REASON_CODES.yaml`
-   and testable laws in `INVARIANTS_<M>.yaml`.
-3. Write `test_golden_<M>.py` with independently justified outputs, including
-   asymmetric/oracle cases for numeric behavior. Have the owner review the contract.
-4. Build through AIEL-0 → 3 using [FACTORY_A_START_HERE.md](FACTORY_A_START_HERE.md),
-   then run the gate:
-
-```bash
-python run_gate.py "<new-module-folder>" --profile general
-# For pure deterministic logic:
-python run_gate.py "<new-module-folder>" --profile strict
-```
-
-Read failures, fix the responsible stage, and rerun. On PASS, inspect the report
-and receipt and describe exactly what was verified. Spec changes require owner
-review; do not weaken the contract merely to make failing code pass.
+| Your starting point | Choose | First Action |
+| --- | --- | --- |
+| First time using Factory-A | **Onboarding Board** | Follow [ONBOARDING.md](ONBOARDING.md) (~5 min checklist) |
+| Check a polyglot repo right now | **Multi-Language Quality Gate** | Run `factory_a_language_discover` → `factory_a_language_check` ([LANGUAGE_GATES.md](LANGUAGE_GATES.md)) |
+| Try the included contract demo | **A — Included Demo** | `python run_gate.py examples/safe_stats --profile general` |
+| Already have Python code, no spec yet | **B — Lite Gate + Spec Draft** | `python run_gate.py "<folder>" --halonly`, then draft a spec pack |
+| Build a new verified module (Python or JS/TS/Go/Rust) | **C — Spec-First + Bridge** | Use `examples/safe_stats/` + `factory_a_language_prepare` for foreign modules |
 
 ---
 
-## Two ways to install
+## Quick Demo (1 Minute)
 
-### A) VS Code / Cursor — one click
+Prerequisite: Python 3.10+ on `PATH`.
 
-Install from marketplace, or `code --install-extension` on the released `.vsix`:
-
-```
-code --install-extension factory-a-0.6.2.vsix
-```
-
-Then Command Palette → **Factory-A: Show MCP Server Setup** — it copies the bundled MCP server path and opens the setup guide.
-
-### B) Any other AI client (Claude Code, Claude Desktop, Cursor, Codex CLI, ...) — MCP server
-
-```
-git clone https://github.com/joe-incotection/factory-a
-cd factory-a
-pip install mcp pyyaml
-python install.py            # writes the MCP config snippet for your client
+```bash
+python -m pip install pytest pyyaml jsonschema mcp
+python run_gate.py examples/safe_stats --profile general
 ```
 
-Or manual — register in your client's `mcpServers`:
+Expect a final **PASS**, a JSON report at `examples/_safe_stats_gate_report.json`, and a receipt under `examples/safe_stats/receipts/`. See [QUICKSTART.md](QUICKSTART.md) and [ONBOARDING.md](ONBOARDING.md) for MCP and VS Code setup.
+
+---
+
+## Connect Any AI Client via MCP
 
 ```json
 {
@@ -135,92 +80,12 @@ Or manual — register in your client's `mcpServers`:
 }
 ```
 
-Config paths per client:
-
-| Client | Config file |
-|---|---|
-| Claude Code | `~/.claude/mcp_settings.json` |
-| Claude Desktop | `%APPDATA%\Claude\claude_desktop_config.json` (Windows) · `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) |
-| Cursor | `~/.cursor/mcp.json` |
-| Codex CLI | `~/.codex/config.toml` (TOML syntax — see `mcp_server/README.md`) |
-
-Restart the client → 6 tools appear.
+Works with **Claude Code, Codex CLI, Cursor, Antigravity, and Claude Desktop**. Exposes 9 self-contained tools in this repository (`factory_a_language_discover`, `factory_a_language_check`, `factory_a_language_prepare`, `factory_a_run_gate`, `memory_map_pack`, `memory_map_validate`, `memory_map_save`, `worker_deepseek`, `worker_kimi`).
 
 ---
 
-## The 6 MCP tools (all execute — no prompt wrappers)
+## Licensing & Pricing
 
-| Tool | What it does |
-|---|---|
-| `factory_a_run_gate(folder, profile)` | Deterministic gate: hallucinated-names → tests 100% → replay-deterministic. PASS emits a receipt. |
-| `memory_map_pack(workspace, keyword, node_type, full)` | Read past knowledge nodes as `{nodes, packet_text}`. |
-| `memory_map_validate(workspace)` | Schema check on the workspace's memory map. |
-| `memory_map_save(workspace, node)` | Append-only save. Duplicate `node_id` → ERROR. |
-| `worker_deepseek(prompt, system, json_mode)` | Delegate bulk writing to DeepSeek (cheap). |
-| `worker_kimi(prompt, system, json_mode, max_tokens=8000)` | Long-context worker. |
-
-Requirements for the workers: put `DEEPSEEK_API_KEY` and/or `MOONSHOT_API_KEY` in `mcp_server/.env` (see `mcp_server/.env.example`).
-
----
-
-## Quick start (any AI)
-
-1. Open your project folder in your AI client.
-2. Ask your AI: *"Read `FACTORY_A_START_HERE.md` and act as my Factory-A Master."*
-3. Choose Path A, B or C above. For B/C, review the proposed spec pack and golden tests before the AI builds or adapts code.
-4. Your AI calls `factory_a_run_gate` on the folder. PASS → done + receipt. FAIL → reason → iterate.
-5. When you learn something worth keeping, your AI calls `memory_map_save` — the next session (any vendor) reads it back with `memory_map_pack`.
-
----
-
-## Repo layout
-
-```
-factory-a/
-├── README.md                       # you are here
-├── LICENSE                         # MIT
-├── FACTORY_A_START_HERE.md         # what you point your AI at
-├── run_gate.py                     # the deterministic gate (CLI entry)
-├── mcp_server/                     # standalone MCP server (6 tools)
-├── vscode_extension/               # VS Code extension source + .vsix
-├── examples/                       # worked spec packs (safe_stats, trinity_m1)
-├── profiles/                       # verification profiles (general, strict)
-├── stage_tests/                    # the gate stages (M8 / Stage2 / M7)
-├── factory_core/                   # engine internals
-├── prompts/                        # master prompt + spec-author prompt
-└── install.py                      # one-shot MCP config helper
-```
-
----
-
-## Multi-module wiring (Gates I.5 + I.6, v0.7+)
-
-For projects with more than one module, opt into wiring gates by declaring `depends_on:` in `project_manifest.yaml`:
-
-```yaml
-modules:
-  - name: parser
-  - name: analyzer
-    depends_on: [parser]
-  - name: reporter
-    depends_on: [analyzer]
-```
-
-Factory-A then enforces, before the project ships:
-
-- **I.5 — Shape match** — if B `depends_on` A, then B's `input_contract.required` fields must all appear in A's `output_contract.required`. Catches the silent bug where A renames a field and B still expects the old name.
-- **I.6 — Import existence** — AST scan of B's source verifies every `from A import X` names something A actually exports. Catches hallucinated cross-module imports.
-- **Topological build order** — derived from `depends_on`; cycles and missing deps are hard errors.
-
-Legacy manifests (plain list of strings) skip these gates and keep working — opt in per project.
-
-## Discipline (why this works)
-
-1. **RECON before opinion** — read the digest / spec / test output first.
-2. **"I don't know" is a complete answer** — insufficient evidence is a legitimate verdict.
-3. **Evidence before claims** — separate what you verified from what you assumed.
-4. **Test, not believe** — compile-clean ≠ behavior-correct.
-5. **Small reversible steps** — one block / one screen at a time.
-6. **Append-only memory** — never rewrite an old claim; add a new node that supersedes it.
-
-These aren't Factory-A etiquette; they're how any AI coding at scale stays honest.
+- **60-Day Free Preview:** Free to install and evaluate for 60 days — no credit card, no auto-charge, no retroactive billing.
+- **Paid Subscription (Month 3+):** **\$9.90/month (Founding Rate)** — voluntary opt-in once billing opens at **[https://incott.dev](https://incott.dev)**.
+- **Local & Private:** Source code and reports stay on your machine. See [LICENSE](LICENSE) and [FREE-PREVIEW.txt](FREE-PREVIEW.txt) for complete terms.

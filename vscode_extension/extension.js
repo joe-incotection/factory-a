@@ -201,9 +201,9 @@ async function setupMaster() {
 }
 
 // Show MCP setup instructions — the bundled MCP server works with ANY client
-// (Claude Code, Claude Desktop, Cursor, Codex CLI). We open the bundled README
-// and copy the absolute path to server.py so the user can paste it into their
-// client's mcpServers config.
+// (Claude Code, Claude Desktop, Cursor, Codex CLI, Antigravity). We open the
+// bundled README and copy the absolute path to server.py so the user can paste
+// it into their client's mcpServers config.
 async function showMcpSetup() {
   const serverPath = path.join(__dirname, "engine", "mcp_server", "server.py");
   const readmePath = path.join(__dirname, "engine", "mcp_server", "README.md");
@@ -221,9 +221,127 @@ async function showMcpSetup() {
     await vscode.window.showTextDocument(doc, { preview: false });
   } catch (e) {}
   vscode.window.showInformationMessage(
-    "Factory-A MCP: server.py path copied to clipboard. Paste it into your AI client's " +
-    "mcpServers config (Claude Code / Desktop / Cursor / Codex — see the README that just opened)."
+    "Factory-A MCP (v0.8.0): server.py path copied to clipboard. Paste it into your AI client's " +
+    "mcpServers config (Claude Code / Desktop / Cursor / Codex / Antigravity)."
   );
+}
+
+// Run a bundled gate_plugins Python helper safely (argv only, shell=false).
+function runGatePluginJson(codeSnippet, extraArgs) {
+  return new Promise((resolve) => {
+    const { home, python } = cfg();
+    const env = Object.assign({}, process.env, {
+      PYTHONIOENCODING: "utf-8",
+      PYTHONPATH: home,
+    });
+    const proc = cp.spawn(python, ["-B", "-c", codeSnippet, ...extraArgs], {
+      cwd: home,
+      env,
+      shell: false,
+    });
+    let out = "";
+    let err = "";
+    proc.stdout.on("data", (d) => (out += d.toString()));
+    proc.stderr.on("data", (d) => (err += d.toString()));
+    proc.on("error", (e) => resolve({ ok: false, error: e.message, raw: "" }));
+    proc.on("close", (code) => {
+      try {
+        resolve({ ok: code === 0, data: JSON.parse(out.trim()), err, code });
+      } catch (e) {
+        resolve({ ok: false, error: err || out || `exit ${code}`, raw: out });
+      }
+    });
+  });
+}
+
+async function discoverLanguages() {
+  const target = targetFolder();
+  if (!target) {
+    vscode.window.showErrorMessage("Factory-A: open a folder/workspace first.");
+    return;
+  }
+  output.clear();
+  output.show(true);
+  output.appendLine(`[Factory-A v0.8.0] Discovering languages & toolchains (read-only): ${target}`);
+  const snippet =
+    "import json, sys; from gate_plugins import discover; print(json.dumps(discover(sys.argv[1]), indent=2))";
+  const res = await runGatePluginJson(snippet, [target]);
+  if (!res.ok || !res.data) {
+    output.appendLine(`ERROR: ${res.error}`);
+    vscode.window.showErrorMessage(`Factory-A Discovery failed: ${res.error}`);
+    return;
+  }
+  output.appendLine(JSON.stringify(res.data, null, 2));
+  const projects = res.data.projects || [];
+  const langs = new Set();
+  for (const p of projects) {
+    for (const l of p.languages || []) langs.add(l.language);
+  }
+  const summary = langs.size ? Array.from(langs).sort().join(", ") : "none detected";
+  vscode.window.showInformationMessage(
+    `Factory-A Discovery (${res.data.status}): ${projects.length} scope(s), languages: ${summary}`
+  );
+}
+
+async function languageQualityCheck() {
+  const target = targetFolder();
+  if (!target) {
+    vscode.window.showErrorMessage("Factory-A: open a folder/workspace first.");
+    return;
+  }
+  const lang = await vscode.window.showQuickPick(
+    ["javascript", "typescript", "python", "go", "rust", "sql", "json", "yaml"],
+    { placeHolder: "Select language for quality check (LANGUAGE_QUALITY_ONLY)" }
+  );
+  if (!lang) return;
+  const options = {};
+  if (lang === "sql") {
+    const dialect = await vscode.window.showQuickPick(
+      ["sqlite"],
+      { placeHolder: "Select explicit SQL dialect (required — never guessed)" }
+    );
+    if (!dialect) return;
+    options.dialect = dialect;
+  }
+  output.clear();
+  output.show(true);
+  output.appendLine(`[Factory-A v0.8.0] Running ${lang} quality check (disposable copy): ${target}`);
+  const snippet =
+    "import json, sys; from gate_plugins import check; " +
+    "print(json.dumps(check(sys.argv[1], sys.argv[2], json.loads(sys.argv[3])), indent=2))";
+  const res = await runGatePluginJson(snippet, [target, lang, JSON.stringify(options)]);
+  if (!res.ok || !res.data) {
+    output.appendLine(`ERROR: ${res.error}`);
+    vscode.window.showErrorMessage(`Factory-A Quality Check error: ${res.error}`);
+    return;
+  }
+  output.appendLine(JSON.stringify(res.data, null, 2));
+  const st = res.data.status;
+  const rc = res.data.reason_code;
+  if (st === "PASS") {
+    vscode.window.showInformationMessage(
+      `✓ Factory-A (${lang}): PASS (LANGUAGE_QUALITY_ONLY — see output for evidence).`
+    );
+  } else {
+    vscode.window.showWarningMessage(
+      `✗ Factory-A (${lang}): ${st} (${rc}) — see Factory-A output for details.`
+    );
+  }
+}
+
+async function openOnboarding() {
+  const guide = path.join(__dirname, "ONBOARDING.md");
+  if (fs.existsSync(guide)) {
+    const doc = await vscode.workspace.openTextDocument(guide);
+    await vscode.window.showTextDocument(doc, { preview: false });
+  }
+  const pick = await vscode.window.showInformationMessage(
+    "Factory-A v0.8.0 — 60-Day Free Preview (no card required). Lock $9.90/mo Founding Rate at incott.dev.",
+    "Open incott.dev"
+  );
+  if (pick === "Open incott.dev") {
+    vscode.env.openExternal(vscode.Uri.parse("https://incott.dev"));
+  }
 }
 
 function activate(context) {
@@ -232,10 +350,13 @@ function activate(context) {
   context.subscriptions.push(
     output,
     diagnostics,
+    vscode.commands.registerCommand("factory-a.discoverLanguages", discoverLanguages),
+    vscode.commands.registerCommand("factory-a.languageQualityCheck", languageQualityCheck),
     vscode.commands.registerCommand("factory-a.verify", verify),
     vscode.commands.registerCommand("factory-a.checkHallucination", checkHallucination),
     vscode.commands.registerCommand("factory-a.setupMaster", setupMaster),
-    vscode.commands.registerCommand("factory-a.showMcpSetup", showMcpSetup)
+    vscode.commands.registerCommand("factory-a.showMcpSetup", showMcpSetup),
+    vscode.commands.registerCommand("factory-a.openOnboarding", openOnboarding)
   );
 }
 
