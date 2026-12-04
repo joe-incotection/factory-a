@@ -1,4 +1,4 @@
-# Factory-A — Verified AI Coding (v0.9.1)
+# Factory-A — Verified AI Coding (v0.9.2)
 
 **AI writes. Humans write. Factory-A verifies.**
 
@@ -13,7 +13,7 @@ This VS Code extension is the thin editor surface for your locally installed **F
 3. Open any workspace in VS Code → Command Palette (`Ctrl+Shift+P`) → **Factory-A: Discover Languages & Toolchains** or **Factory-A: Show MCP Server Setup**.
 
 ## Commands
-- **Factory-A: Discover Languages & Toolchains** — Read-only monorepo scan across Python/JS/TS/Go/Rust/SQL/JSON/YAML.
+- **Factory-A: Discover Languages & Toolchains** — Read-only monorepo scan across Python/JS/TS/Go/Rust/C/C++/SQL/JSON/YAML.
 - **Factory-A: Run Multi-Language Quality Check** — Fail-closed disposable-copy quality check (`LANGUAGE_QUALITY_ONLY` + redacted secret scan).
 - **Factory-A: Verify Folder (full gate)** — Contract gate with Gate-C receipt.
 - **Factory-A: Check for Hallucinated Names (fast)** — Inline diagnostics in the Problems panel.

@@ -16,7 +16,7 @@ Factory-A separates **fast multi-language quality checks** (`LANGUAGE_QUALITY_ON
    - Returns `scope: "LANGUAGE_QUALITY_ONLY"`. Never admitted directly into Vault.
 
 3. **Prepare Foreign Production Bridge** (`factory_a_language_prepare(module_dir, module_id, language, entry, options)`):
-   - Supported bridge languages: `javascript`, `typescript`, `go`, `rust`.
+   - Supported bridge languages: `javascript`, `typescript`, `go`, `rust`, `c`, `cpp` (`c++`, `cxx`, `cc`).
    - Foreign source lives inside `<module_dir>/<module_id>/foreign/`.
    - Generates three contract files inside `<module_dir>/<module_id>/` **before** `spec_check`/`job_open`/`job_approve`/`job_submit`:
      - `__init__.py` (exposes `run(dict)`)
@@ -36,6 +36,8 @@ Factory-A separates **fast multi-language quality checks** (`LANGUAGE_QUALITY_ON
 | `typescript` (`ts`) | `tsc --noEmit --incremental false` + secret scan | `node` + local/global `tsc` | Typecheck only; pass `options.typescript_compiler` to pin a local compiler script. |
 | `go` (`golang`) | `go vet ./...` + `go test -json ./...` + secret scan | `go` + `go.mod` | Runs strictly offline (`GOPROXY=off`, `GOFLAGS=-mod=readonly`). Parses real `go test -json` counts. |
 | `rust` | `cargo check --offline --locked` + `cargo test --offline --locked` + secret scan | `cargo` + `Cargo.toml` + `Cargo.lock` | Runs offline with disposable `CARGO_TARGET_DIR`. Parses real test result counts. |
+| `c` | `clang`/`gcc -fsyntax-only -Wall -Wextra` or MSVC `cl /nologo /Zs /W4 /TC` + secret scan | `clang` / `gcc` / `cc` / MSVC `cl.exe` | Zero binary execution in quality check; strict `-std` allowlist (`c99..c23`); missing compiler returns `BLOCKED (TOOLCHAIN_MISSING)`. |
+| `cpp` (`c++`, `cxx`, `cc`) | `clang++`/`g++ -fsyntax-only -Wall -Wextra` or MSVC `cl /nologo /Zs /W4 /TP /EHsc` + secret scan | `clang++` / `g++` / `c++` / MSVC `cl.exe` | Zero binary execution in quality check; strict `-std` allowlist (`c++14..c++23`); missing compiler returns `BLOCKED (TOOLCHAIN_MISSING)`. |
 | `python` (`py`) | `ast.parse` + optional `pytest --junitxml` + secret scan | `python` (+ `pytest` when tests exist) | Quality check only; full certification still uses `factory_a_job_submit`. |
 | `sql` | SQLite `EXPLAIN` in isolated `:memory:` DB + secret scan | Python `sqlite3` + explicit `options.dialect="sqlite"` | Missing or non-sqlite dialect returns `UNSUPPORTED_CHECK`; use a custom plugin for Postgres/MySQL/etc. |
 | `json` | Strict JSON parse + optional JSON Schema + secret scan | Python stdlib (+ `jsonschema` with `options.schema_path`) | Without `schema_path`, scope is `JSON_SYNTAX_ONLY` (never claims schema-validated). |

@@ -2,7 +2,7 @@
 
 Factory-A multi-language quality gates accept **declarative JSON plugin manifests** inside the target project workspace. Custom plugins are never imported as arbitrary Python code from search paths, and commands never run through a shell (`shell=False`).
 
-> **Boundary:** Custom and official language plugins return `scope: "LANGUAGE_QUALITY_ONLY"`. A quality `PASS` is **not** Factory-A native `VERIFIED` certification and is never admitted directly into the production Vault. For full module certification, use `factory_a_language_prepare` (for JS/TS/Go/Rust finite JSON-stdio modules) and submit through `factory_a_job_submit`.
+> **Boundary:** Custom and official language plugins return `scope: "LANGUAGE_QUALITY_ONLY"`. A quality `PASS` is **not** Factory-A native `VERIFIED` certification and is never admitted directly into the production Vault. For full module certification, use `factory_a_language_prepare` (for JS/TS/Go/Rust/C/C++ finite JSON-stdio modules) and submit through `factory_a_job_submit`.
 
 ## 1. Plugin Contract Schema (`schema_version = 1`)
 

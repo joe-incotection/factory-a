@@ -1,4 +1,4 @@
-# Factory-A Onboarding Board (v0.9.1)
+# Factory-A Onboarding Board (v0.9.2)
 
 Welcome to **Factory-A** — the contract-driven AI verification control plane for **Claude Code, Codex CLI, Cursor, and Antigravity**.
 
@@ -12,9 +12,9 @@ Welcome to **Factory-A** — the contract-driven AI verification control plane f
 
 | Step | Goal | Time | Status |
 | --- | --- | --- | --- |
-| **1. Install Runtime** | Extract `Factory-A-Windows-Preview-0.9.1.zip` and run `Install.cmd` | 2 min | `[ ]` |
+| **1. Install Runtime** | Extract `Factory-A-Windows-Preview-0.9.2.zip` and run `Install.cmd` | 2 min | `[ ]` |
 | **2. Connect MCP** | Paste generated `mcp-config.json` into Claude / Codex / Cursor / Antigravity | 1 min | `[ ]` |
-| **3. Install VS Code Shell** | Install `i1980200888.factory-a` (`v0.9.1`) from VS Code Marketplace | 30 sec | `[ ]` |
+| **3. Install VS Code Shell** | Install `i1980200888.factory-a` (`v0.9.2`) from VS Code Marketplace | 30 sec | `[ ]` |
 | **4. Run First Check** | Run `factory_a_language_discover` + `factory_a_language_check` on your workspace | 1 min | `[ ]` |
 | **5. Lock Founding Rate** | Register your email at [https://incott.dev/factory-a/#waitlist](https://incott.dev/factory-a/#waitlist) | 30 sec | `[ ]` |
 
@@ -23,7 +23,7 @@ Welcome to **Factory-A** — the contract-driven AI verification control plane f
 ## Step 1 — Install the Licensed Factory-A Runtime (Windows x64)
 
 1. Prerequisite: **Python 3.11 x64** on Windows.
-2. Download `Factory-A-Windows-Preview-0.9.1.zip` from **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)** and extract it.
+2. Download `Factory-A-Windows-Preview-0.9.2.zip` from **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)** and extract it.
 3. Run `Install.cmd` (no Administrator required):
    - Verifies package SHA-256 hashes against `MANIFEST.json`.
    - Installs into `%LOCALAPPDATA%\Factory-A-Preview` with an isolated `.venv` using bundled offline wheels.

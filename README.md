@@ -1,19 +1,19 @@
-# Factory-A (v0.9.1)
+# Factory-A (v0.9.2)
 
 **AI writes. Humans write. Factory-A verifies.**
 
-Contract-driven AI coding control plane, multi-language quality gates (Python, JS, TS, Go, Rust, SQL, JSON, YAML), declarative Plugin SDK v1, JSON-stdio foreign bridges, compiled Micro-PAL native policy, and Gate-C receipts across **Claude Code, Codex CLI, Cursor, and Antigravity**.
+Contract-driven AI coding control plane, multi-language quality gates (Python, JS, TS, Go, Rust, C, C++, SQL, JSON, YAML), declarative Plugin SDK v1, JSON-stdio foreign bridges, compiled Micro-PAL native policy, and Gate-C receipts across **Claude Code, Codex CLI, Cursor, and Antigravity**.
 
 - **Product & Runtime Download:** https://incott.dev/factory-a/
 - **Onboarding Board:** [ONBOARDING.md](ONBOARDING.md)
-- **VS Code Marketplace (Thin Shell v0.9.1):** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
+- **VS Code Marketplace (Thin Shell v0.9.2):** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
 - **Multi-Language Gates & Bridges:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
 - **Declarative Plugin SDK v1:** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
 - **License:** [Commercial Software License — 60-Day Free Preview → \$9.90/mo Founding Rate](LICENSE) (see [FREE-PREVIEW.txt](FREE-PREVIEW.txt))
 
 ---
 
-## Repository Scope (v0.9.1+)
+## Repository Scope (v0.9.2+)
 
 This public repository hosts:
 - Official **Onboarding, Multi-Language Gate, and Plugin SDK v1 documentation**
@@ -27,11 +27,11 @@ The licensed **Factory-A Windows Preview Runtime** (33-tool MCP Control Plane, 4
 ## Quick Start (3 Steps)
 
 1. **Install the Licensed Factory-A Runtime** (60-Day Free Preview, no card required):
-   - Download `Factory-A-Windows-Preview-0.9.1.zip` from **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**, extract, and run `Install.cmd`.
+   - Download `Factory-A-Windows-Preview-0.9.2.zip` from **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**, extract, and run `Install.cmd`.
    - Installs cleanly into `%LOCALAPPDATA%\Factory-A-Preview` with an isolated Python 3.11 `.venv` and offline wheels (zero global pip changes).
 2. **Connect Your AI Client (MCP):**
    - Copy the generated `mcp-config.json` (Claude Code, Codex CLI, Cursor, Antigravity) or `vscode-mcp.json` into your client and reconnect.
-3. **Install the VS Code Extension (`v0.9.1`):**
+3. **Install the VS Code Extension (`v0.9.2`):**
    - Install `i1980200888.factory-a` from the VS Code Marketplace and run **Factory-A: Discover Languages & Toolchains**.
 
 See **[ONBOARDING.md](ONBOARDING.md)** for the full step-by-step checklist and **[CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)** to author custom plugins.
