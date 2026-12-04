@@ -1,91 +1,45 @@
-# Factory-A (v0.9.0)
-
-**Build to a contract. Verify work from humans or AI. Keep the evidence.**
-
-Specs guide the build; deterministic gates check the submitted work. Passing runs produce reports and receipts, multi-language quality gates check polyglot workspaces without mutating your source, and an append-only memory map carries verified knowledge across AI sessions and vendors.
-
-- **Start Here (Onboarding Board):** [ONBOARDING.md](ONBOARDING.md)
-- **Register / Pricing (60-Day Free Preview → \$9.90/mo Founding Rate):** https://incott.dev
-- **VS Code Marketplace:** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
-- **Multi-Language Gates & Bridges:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
-- **Build a Custom Plugin:** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
-- **License:** [Commercial Software License — 60-Day Free Preview](LICENSE) (see [FREE-PREVIEW.txt](FREE-PREVIEW.txt))
-
----
-
-## What's New in v0.9.0
-
-1. **Multi-Language Quality Gates (`gate_plugins/`):**
-   - Read-only bounded monorepo discovery (`factory_a_language_discover`) across **Python, JavaScript, TypeScript, Go, Rust, SQL, JSON, and YAML**.
-   - Fail-closed quality checks (`factory_a_language_check`) executed in a **disposable copy** (`shell=False`, offline Go/Rust flags, bounded time & output, Windows Job Object cleanup, source-drift detection, and redacted secret-pattern scanning).
-   - **Declarative Plugin Contract v1** ([CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)) — add custom linters/test runners via validated JSON manifests with structured JUnit / Go-JSON test evidence (exit code `0` with zero tests never passes).
-2. **Finite JSON-Stdio Foreign Bridge (`factory_a_language_prepare`):**
-   - Hash-bound `json-stdio-v1` bridge for **JavaScript, TypeScript, Go, and Rust** modules so real foreign code executes cleanly inside Factory-A's contract & deterministic wiring verification pipeline.
-3. **GitHub Onboarding Board ([ONBOARDING.md](ONBOARDING.md)) & VS Code Extension v0.9.0:**
-   - New VS Code commands for multi-language discovery, quality checks, MCP setup, and onboarding.
-4. **Commercial 60-Day Free Preview Terms:**
-   - Free for **60 days** (no payment card, no automatic charge, no retroactive billing).
-   - **\$9.90/month Founding Rate** after preview — register your email at **[https://incott.dev](https://incott.dev)** to lock in the rate and receive a 14-day advance reminder.
-
----
-
-## What Factory-A actually does
+# Factory-A (v0.9.1)
 
 **AI writes. Humans write. Factory-A verifies.**
 
-Factory-A separates two clear levels of assurance so nothing is ever overstated:
+Contract-driven AI coding control plane, multi-language quality gates (Python, JS, TS, Go, Rust, SQL, JSON, YAML), declarative Plugin SDK v1, JSON-stdio foreign bridges, compiled Micro-PAL native policy, and Gate-C receipts across **Claude Code, Codex CLI, Cursor, and Antigravity**.
 
-| Level | Tools / Entry | What It Proves |
-| --- | --- | --- |
-| **Multi-Language Quality Gate** (`LANGUAGE_QUALITY_ONLY`) | `factory_a_language_discover`, `factory_a_language_check`, VS Code commands | Syntax, types, schema validation, structured tests (when declared), and redacted secret-pattern scanning in a disposable copy. **Not** full contract certification. |
-| **Contract Gate & Certified Pipeline** | `run_gate.py`, `factory_a_run_gate`, `factory_a_language_prepare` + full spec pack | Contract-pack intake, wiring checks, phantom-name check, M8, Stage2 tests, M7 replay, and Gate-C receipts. **No spec pack, no full gate acceptance.** |
-
----
-
-## Which path should I use?
-
-| Your starting point | Choose | First Action |
-| --- | --- | --- |
-| First time using Factory-A | **Onboarding Board** | Follow [ONBOARDING.md](ONBOARDING.md) (~5 min checklist) |
-| Check a polyglot repo right now | **Multi-Language Quality Gate** | Run `factory_a_language_discover` → `factory_a_language_check` ([LANGUAGE_GATES.md](LANGUAGE_GATES.md)) |
-| Try the included contract demo | **A — Included Demo** | `python run_gate.py examples/safe_stats --profile general` |
-| Already have Python code, no spec yet | **B — Lite Gate + Spec Draft** | `python run_gate.py "<folder>" --halonly`, then draft a spec pack |
-| Build a new verified module (Python or JS/TS/Go/Rust) | **C — Spec-First + Bridge** | Use `examples/safe_stats/` + `factory_a_language_prepare` for foreign modules |
+- **Product & Runtime Download:** https://incott.dev/factory-a/
+- **Onboarding Board:** [ONBOARDING.md](ONBOARDING.md)
+- **VS Code Marketplace (Thin Shell v0.9.1):** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
+- **Multi-Language Gates & Bridges:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
+- **Declarative Plugin SDK v1:** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
+- **License:** [Commercial Software License — 60-Day Free Preview → \$9.90/mo Founding Rate](LICENSE) (see [FREE-PREVIEW.txt](FREE-PREVIEW.txt))
 
 ---
 
-## Quick Demo (1 Minute)
+## Repository Scope (v0.9.1+)
 
-Prerequisite: Python 3.10+ on `PATH`.
+This public repository hosts:
+- Official **Onboarding, Multi-Language Gate, and Plugin SDK v1 documentation**
+- The **Thin-Shell VS Code Extension** (`vscode_extension/`, ~52 KB)
+- Worked **Smart Spec & Golden Contract templates** (`examples/`, `prompts/`, `FACTORY_A_START_HERE.md`)
 
-```bash
-python -m pip install pytest pyyaml jsonschema mcp
-python run_gate.py examples/safe_stats --profile general
-```
-
-Expect a final **PASS**, a JSON report at `examples/_safe_stats_gate_report.json`, and a receipt under `examples/safe_stats/receipts/`. See [QUICKSTART.md](QUICKSTART.md) and [ONBOARDING.md](ONBOARDING.md) for MCP and VS Code setup.
+The licensed **Factory-A Windows Preview Runtime** (33-tool MCP Control Plane, 4-engine AIEL-T, Gate-C Vault, compiled Micro-PAL `pal_gate.dll`, and `fca_access` Ed25519 license admission) is distributed as a signed per-user Windows package at **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**.
 
 ---
 
-## Connect Any AI Client via MCP
+## Quick Start (3 Steps)
 
-```json
-{
-  "mcpServers": {
-    "factory-a": {
-      "command": "python",
-      "args": ["<absolute path>/mcp_server/server.py"]
-    }
-  }
-}
-```
+1. **Install the Licensed Factory-A Runtime** (60-Day Free Preview, no card required):
+   - Download `Factory-A-Windows-Preview-0.9.1.zip` from **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**, extract, and run `Install.cmd`.
+   - Installs cleanly into `%LOCALAPPDATA%\Factory-A-Preview` with an isolated Python 3.11 `.venv` and offline wheels (zero global pip changes).
+2. **Connect Your AI Client (MCP):**
+   - Copy the generated `mcp-config.json` (Claude Code, Codex CLI, Cursor, Antigravity) or `vscode-mcp.json` into your client and reconnect.
+3. **Install the VS Code Extension (`v0.9.1`):**
+   - Install `i1980200888.factory-a` from the VS Code Marketplace and run **Factory-A: Discover Languages & Toolchains**.
 
-Works with **Claude Code, Codex CLI, Cursor, Antigravity, and Claude Desktop**. Exposes 9 self-contained tools in this repository (`factory_a_language_discover`, `factory_a_language_check`, `factory_a_language_prepare`, `factory_a_run_gate`, `memory_map_pack`, `memory_map_validate`, `memory_map_save`, `worker_deepseek`, `worker_kimi`).
+See **[ONBOARDING.md](ONBOARDING.md)** for the full step-by-step checklist and **[CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)** to author custom plugins.
 
 ---
 
-## Licensing & Pricing
+## Pricing & Privacy
 
-- **60-Day Free Preview:** Free to install and evaluate for 60 days — no credit card, no auto-charge, no retroactive billing.
-- **Paid Subscription (Month 3+):** **\$9.90/month (Founding Rate)** — voluntary opt-in once billing opens at **[https://incott.dev](https://incott.dev)**.
-- **Local & Private:** Source code and reports stay on your machine. See [LICENSE](LICENSE) and [FREE-PREVIEW.txt](FREE-PREVIEW.txt) for complete terms.
+- **60-Day Free Preview:** \$0 for 60 days — no credit card, no automatic billing, no retroactive charges.
+- **Month 3+ Founding Rate:** \$9.90/month — register your email at **[https://incott.dev/factory-a/#waitlist](https://incott.dev/factory-a/#waitlist)** to lock your rate and receive a 14-day advance reminder.
+- **100% Local Execution:** Source code and reports never leave your machine. License checks send only a product ID and a one-way SHA-256 device hash.

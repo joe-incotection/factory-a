@@ -1,33 +1,75 @@
-// Factory-A VS Code extension (shell / MVP).
-// Surfaces the benefit (Verified / Blocked + plain reason); the internal pipeline
-// stays hidden. Drives the engine as a subprocess — this is just the in-editor surface.
+// Factory-A VS Code Extension v0.9.1 (Thin Shell)
+// Drives the locally installed, licensed Factory-A Runtime — never bundles the engine inside VSIX.
 const vscode = require("vscode");
 const cp = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
+const DOWNLOAD_URL = "https://incott.dev/factory-a/";
+
 let output;
-let diagnostics; // DiagnosticCollection -> inline squiggles + Problems panel
+let diagnostics;
+
+function detectRuntimeHome(configured) {
+  const candidates = [];
+  if (configured) candidates.push(configured);
+  if (process.env.FACTORY_A_HOME) candidates.push(process.env.FACTORY_A_HOME);
+  if (process.env.LOCALAPPDATA) {
+    candidates.push(path.join(process.env.LOCALAPPDATA, "Factory-A-Preview"));
+  }
+  if (process.env.ProgramFiles) {
+    candidates.push(path.join(process.env.ProgramFiles, "Factory-A"));
+  }
+  candidates.push("C:\\Program Files\\Factory-A");
+  for (const dir of candidates) {
+    if (dir && fs.existsSync(path.join(dir, "mcp_server", "server.py"))) {
+      return dir;
+    }
+  }
+  return candidates[0] || "";
+}
+
+function detectPython(home, configured) {
+  if (configured) return configured;
+  if (home) {
+    for (const rel of [
+      path.join(".venv", "Scripts", "python.exe"),
+      path.join("venv", "Scripts", "python.exe"),
+      path.join(".venv", "bin", "python"),
+      path.join("venv", "bin", "python"),
+    ]) {
+      const p = path.join(home, rel);
+      if (fs.existsSync(p)) return p;
+    }
+  }
+  return "python";
+}
 
 function cfg() {
   const c = vscode.workspace.getConfiguration("factory-a");
-  // Default to the engine bundled inside this extension (works out of the box,
-  // hallucination check). Override via setting / env for the FULL engine.
-  const home = c.get("home") || process.env.FACTORY_A_HOME || path.join(__dirname, "engine");
+  const home = detectRuntimeHome(c.get("home") || "");
+  const python = detectPython(home, c.get("pythonPath") || "");
   return {
     home,
-    python: c.get("pythonPath") || "python",
+    python,
     profile: c.get("profile") || "general",
   };
 }
 
-function hasFullEngine() {
-  const { home } = cfg();
-  return fs.existsSync(path.join(home, "stage_tests", "gate_runner.py"));
+async function promptInstallRuntime(missingDetail) {
+  const pick = await vscode.window.showWarningMessage(
+    `Factory-A Runtime not found (${missingDetail}). Install the licensed Factory-A Runtime (60-Day Free Preview) or set 'factory-a.home'.`,
+    "Download Runtime",
+    "Open Settings"
+  );
+  if (pick === "Download Runtime") {
+    vscode.env.openExternal(vscode.Uri.parse(DOWNLOAD_URL));
+  } else if (pick === "Open Settings") {
+    vscode.commands.executeCommand("workbench.action.openSettings", "factory-a.home");
+  }
 }
 
 function targetFolder() {
-  // Prefer the active file's workspace folder; else the first workspace folder.
   const ed = vscode.window.activeTextEditor;
   if (ed) {
     const wf = vscode.workspace.getWorkspaceFolder(ed.document.uri);
@@ -37,14 +79,12 @@ function targetFolder() {
   return folders && folders.length ? folders[0].uri.fsPath : undefined;
 }
 
-// Run run_gate.py with given extra args; stream to output; resolve exit code.
 function runGate(extraArgs, title) {
-  return new Promise((resolve) => {
+  return new Promise(async (resolve) => {
     const { home, python, profile } = cfg();
-    if (!home || !fs.existsSync(path.join(home, "run_gate.py"))) {
-      vscode.window.showErrorMessage(
-        "Factory-A: engine not found. Set 'factory-a.home' to the factory_a_pkg folder."
-      );
+    const runGatePy = path.join(home, "run_gate.py");
+    if (!home || !fs.existsSync(runGatePy)) {
+      await promptInstallRuntime("run_gate.py missing");
       return resolve(-1);
     }
     const target = targetFolder();
@@ -52,15 +92,18 @@ function runGate(extraArgs, title) {
       vscode.window.showErrorMessage("Factory-A: open a folder/workspace first.");
       return resolve(-1);
     }
-    const args = [path.join(home, "run_gate.py"), target, "--profile", profile, ...extraArgs];
+    const args = ["-B", runGatePy, target, "--profile", profile, ...extraArgs];
     output.clear();
     output.show(true);
-    output.appendLine(`[Factory-A] ${title}`);
+    output.appendLine(`[Factory-A v0.9.1] ${title}`);
     output.appendLine(`$ ${python} run_gate.py ${target} --profile ${profile} ${extraArgs.join(" ")}`);
     output.appendLine("");
 
-    const env = Object.assign({}, process.env, { PYTHONIOENCODING: "utf-8", FACTORY_A_HOME: home });
-    const proc = cp.spawn(python, args, { cwd: home, env });
+    const env = Object.assign({}, process.env, {
+      PYTHONIOENCODING: "utf-8",
+      FACTORY_A_HOME: home,
+    });
+    const proc = cp.spawn(python, args, { cwd: home, env, shell: false });
     proc.stdout.on("data", (d) => output.append(d.toString()));
     proc.stderr.on("data", (d) => output.append(d.toString()));
     proc.on("error", (e) => {
@@ -71,9 +114,6 @@ function runGate(extraArgs, title) {
   });
 }
 
-// Does this folder look like a Factory-A module (built from a spec)? The full gate
-// is the QC step of a SPEC-FIRST pipeline — it needs a Golden I/O spec + golden tests,
-// not arbitrary code. Bounded scan for GOLDEN_IO_LOCK*.yaml or test files.
 function isFactoryModule(dir) {
   let found = false, count = 0;
   (function walk(d, depth) {
@@ -94,38 +134,49 @@ function isFactoryModule(dir) {
 }
 
 async function verify() {
-  if (!hasFullEngine()) {
-    vscode.window.showInformationMessage(
-      "Factory-A: full verify needs the full engine — set 'factory-a.home' to your factory_a_pkg folder. " +
-      "The free hallucination check works now (Command Palette → Factory-A: Check for Hallucinated Names)."
-    );
+  const { home } = cfg();
+  if (!home || !fs.existsSync(path.join(home, "stage_tests", "gate_runner.py"))) {
+    await promptInstallRuntime("installed Runtime required");
     return;
   }
   const tgt = targetFolder();
   if (tgt && !isFactoryModule(tgt)) {
     const pick = await vscode.window.showWarningMessage(
-      "Factory-A is spec-first: the gate verifies a module you BUILD from a Factory-A spec (Golden I/O + " +
-      "golden tests) — this folder has none yet. Start by adding the Master Guide, then have your AI write " +
-      "the spec + code, then Verify.",
+      "Factory-A is spec-first: this folder has no Golden I/O spec or golden tests yet. Add the Master Guide first, then verify.",
       "Add Master Guide"
     );
     if (pick === "Add Master Guide") await setupMaster();
     return;
   }
   const code = await runGate([], "Verifying folder (full gate)…");
-  if (code === 0) vscode.window.showInformationMessage("✓ Factory-A: Verified — change passed the gate.");
-  else if (code > 0) vscode.window.showErrorMessage("✗ Factory-A: Blocked — did not pass. See the Factory-A output for why.");
+  if (code === 0) {
+    vscode.window.showInformationMessage("✓ Factory-A: Verified — change passed the gate.");
+  } else if (code === 3) {
+    vscode.window.showWarningMessage(
+      "Factory-A: active Free Preview or paid license required. Visit incott.dev/factory-a.",
+      "Open incott.dev"
+    ).then((p) => { if (p) vscode.env.openExternal(vscode.Uri.parse(DOWNLOAD_URL)); });
+  } else if (code > 0) {
+    vscode.window.showErrorMessage("✗ Factory-A: Blocked — see Factory-A output for why.");
+  }
 }
 
-// Capture stdout (instead of streaming) — used for the --json diagnostics path.
 function runGateCapture(extraArgs) {
-  return new Promise((resolve) => {
+  return new Promise(async (resolve) => {
     const { home, python, profile } = cfg();
+    const runGatePy = path.join(home, "run_gate.py");
     const target = targetFolder();
-    if (!home || !target) return resolve({ code: -1, stdout: "", target });
-    const args = [path.join(home, "run_gate.py"), target, "--profile", profile, ...extraArgs];
-    const env = Object.assign({}, process.env, { PYTHONIOENCODING: "utf-8", FACTORY_A_HOME: home });
-    const proc = cp.spawn(python, args, { cwd: home, env });
+    if (!home || !fs.existsSync(runGatePy)) {
+      await promptInstallRuntime("run_gate.py missing");
+      return resolve({ code: -1, stdout: "", target });
+    }
+    if (!target) return resolve({ code: -1, stdout: "", target });
+    const args = ["-B", runGatePy, target, "--profile", profile, ...extraArgs];
+    const env = Object.assign({}, process.env, {
+      PYTHONIOENCODING: "utf-8",
+      FACTORY_A_HOME: home,
+    });
+    const proc = cp.spawn(python, args, { cwd: home, env, shell: false });
     let out = "";
     proc.stdout.on("data", (d) => (out += d.toString()));
     proc.on("error", () => resolve({ code: -1, stdout: "", target }));
@@ -136,8 +187,9 @@ function runGateCapture(extraArgs) {
 async function checkHallucination() {
   diagnostics.clear();
   const { code, stdout, target } = await runGateCapture(["--halonly", "--json"]);
-  if (code === -1) {
-    vscode.window.showErrorMessage("Factory-A: engine not found / no folder. Set 'factory-a.home'.");
+  if (code === -1) return;
+  if (code === 3) {
+    vscode.window.showWarningMessage("Factory-A: license check required — visit incott.dev/factory-a.");
     return;
   }
   let res;
@@ -164,18 +216,15 @@ async function checkHallucination() {
 
   const n = (res.diagnostics || []).length;
   if (res.status === "FAIL" && n > 0) {
-    vscode.window.showErrorMessage(`✗ Factory-A: ${n} hallucinated name(s) — see squiggles / Problems panel.`);
+    vscode.window.showErrorMessage(`✗ Factory-A: ${n} hallucinated name(s) — see Problems panel.`);
     vscode.commands.executeCommand("workbench.actions.view.problems");
   } else if (res.status === "PASS") {
     vscode.window.showInformationMessage("✓ Factory-A: No hallucinated names.");
   } else {
-    vscode.window.showErrorMessage("Factory-A: check did not complete (engine/folder?).");
+    vscode.window.showErrorMessage("Factory-A: check did not complete.");
   }
 }
 
-// Drop the Master guide + a worked spec example into the user's folder, so their
-// AI can read it and run the pipeline. (The guide ships inside the extension; the
-// AI works in the user's workspace, so it must be copied there.)
 async function setupMaster() {
   const target = targetFolder();
   if (!target) {
@@ -183,10 +232,17 @@ async function setupMaster() {
     return;
   }
   try {
-    fs.copyFileSync(path.join(__dirname, "FACTORY_A_START_HERE.md"),
-                    path.join(target, "FACTORY_A_START_HERE.md"));
-    fs.cpSync(path.join(__dirname, "assets", "factory_a_examples"),
-              path.join(target, "factory_a_examples"), { recursive: true });
+    fs.copyFileSync(
+      path.join(__dirname, "FACTORY_A_START_HERE.md"),
+      path.join(target, "FACTORY_A_START_HERE.md")
+    );
+    if (fs.existsSync(path.join(__dirname, "assets", "factory_a_examples"))) {
+      fs.cpSync(
+        path.join(__dirname, "assets", "factory_a_examples"),
+        path.join(target, "factory_a_examples"),
+        { recursive: true }
+      );
+    }
   } catch (e) {
     vscode.window.showErrorMessage(`Factory-A: could not write files (${e.message}).`);
     return;
@@ -195,41 +251,34 @@ async function setupMaster() {
   await vscode.env.clipboard.writeText(msg);
   const doc = await vscode.workspace.openTextDocument(path.join(target, "FACTORY_A_START_HERE.md"));
   await vscode.window.showTextDocument(doc);
-  vscode.window.showInformationMessage(
-    'Factory-A: Master guide + example added. Paste to your AI (copied to clipboard): "' + msg + '"'
-  );
+  vscode.window.showInformationMessage('Factory-A: Master guide added. Prompt copied to clipboard.');
 }
 
-// Show MCP setup instructions — the bundled MCP server works with ANY client
-// (Claude Code, Claude Desktop, Cursor, Codex CLI, Antigravity). We open the
-// bundled README and copy the absolute path to server.py so the user can paste
-// it into their client's mcpServers config.
 async function showMcpSetup() {
-  const serverPath = path.join(__dirname, "engine", "mcp_server", "server.py");
-  const readmePath = path.join(__dirname, "engine", "mcp_server", "README.md");
-  if (!fs.existsSync(serverPath) || !fs.existsSync(readmePath)) {
-    vscode.window.showErrorMessage(
-      "Factory-A: MCP server files not found in extension. Reinstall the extension."
-    );
+  const { home } = cfg();
+  const serverPath = home ? path.join(home, "mcp_server", "server.py") : "";
+  const readmePath = home ? path.join(home, "mcp_server", "README.md") : "";
+  if (!serverPath || !fs.existsSync(serverPath)) {
+    await promptInstallRuntime("mcp_server/server.py missing");
     return;
   }
-  try {
-    await vscode.env.clipboard.writeText(serverPath);
-  } catch (e) {}
-  try {
+  try { await vscode.env.clipboard.writeText(serverPath); } catch (e) {}
+  if (fs.existsSync(readmePath)) {
     const doc = await vscode.workspace.openTextDocument(readmePath);
     await vscode.window.showTextDocument(doc, { preview: false });
-  } catch (e) {}
+  }
   vscode.window.showInformationMessage(
-    "Factory-A MCP (v0.9.0): server.py path copied to clipboard. Paste it into your AI client's " +
-    "mcpServers config (Claude Code / Desktop / Cursor / Codex / Antigravity)."
+    "Factory-A MCP: installed server.py path copied to clipboard for Claude Code / Codex / Cursor / Antigravity."
   );
 }
 
-// Run a bundled gate_plugins Python helper safely (argv only, shell=false).
 function runGatePluginJson(codeSnippet, extraArgs) {
-  return new Promise((resolve) => {
+  return new Promise(async (resolve) => {
     const { home, python } = cfg();
+    if (!home || !fs.existsSync(path.join(home, "gate_plugins", "checks.py"))) {
+      await promptInstallRuntime("gate_plugins not installed in Runtime");
+      return resolve({ ok: false, error: "RUNTIME_NOT_INSTALLED" });
+    }
     const env = Object.assign({}, process.env, {
       PYTHONIOENCODING: "utf-8",
       PYTHONPATH: home,
@@ -243,12 +292,12 @@ function runGatePluginJson(codeSnippet, extraArgs) {
     let err = "";
     proc.stdout.on("data", (d) => (out += d.toString()));
     proc.stderr.on("data", (d) => (err += d.toString()));
-    proc.on("error", (e) => resolve({ ok: false, error: e.message, raw: "" }));
+    proc.on("error", (e) => resolve({ ok: false, error: e.message }));
     proc.on("close", (code) => {
       try {
         resolve({ ok: code === 0, data: JSON.parse(out.trim()), err, code });
       } catch (e) {
-        resolve({ ok: false, error: err || out || `exit ${code}`, raw: out });
+        resolve({ ok: false, error: err || out || `exit ${code}` });
       }
     });
   });
@@ -262,13 +311,15 @@ async function discoverLanguages() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.9.0] Discovering languages & toolchains (read-only): ${target}`);
+  output.appendLine(`[Factory-A v0.9.1] Discovering languages & toolchains (read-only): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import discover; print(json.dumps(discover(sys.argv[1]), indent=2))";
   const res = await runGatePluginJson(snippet, [target]);
   if (!res.ok || !res.data) {
-    output.appendLine(`ERROR: ${res.error}`);
-    vscode.window.showErrorMessage(`Factory-A Discovery failed: ${res.error}`);
+    if (res.error !== "RUNTIME_NOT_INSTALLED") {
+      output.appendLine(`ERROR: ${res.error}`);
+      vscode.window.showErrorMessage(`Factory-A Discovery failed: ${res.error}`);
+    }
     return;
   }
   output.appendLine(JSON.stringify(res.data, null, 2));
@@ -305,27 +356,25 @@ async function languageQualityCheck() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.9.0] Running ${lang} quality check (disposable copy): ${target}`);
+  output.appendLine(`[Factory-A v0.9.1] Running ${lang} quality check (disposable copy): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import check; " +
     "print(json.dumps(check(sys.argv[1], sys.argv[2], json.loads(sys.argv[3])), indent=2))";
   const res = await runGatePluginJson(snippet, [target, lang, JSON.stringify(options)]);
   if (!res.ok || !res.data) {
-    output.appendLine(`ERROR: ${res.error}`);
-    vscode.window.showErrorMessage(`Factory-A Quality Check error: ${res.error}`);
+    if (res.error !== "RUNTIME_NOT_INSTALLED") {
+      output.appendLine(`ERROR: ${res.error}`);
+      vscode.window.showErrorMessage(`Factory-A Quality Check error: ${res.error}`);
+    }
     return;
   }
   output.appendLine(JSON.stringify(res.data, null, 2));
   const st = res.data.status;
   const rc = res.data.reason_code;
   if (st === "PASS") {
-    vscode.window.showInformationMessage(
-      `✓ Factory-A (${lang}): PASS (LANGUAGE_QUALITY_ONLY — see output for evidence).`
-    );
+    vscode.window.showInformationMessage(`✓ Factory-A (${lang}): PASS (LANGUAGE_QUALITY_ONLY).`);
   } else {
-    vscode.window.showWarningMessage(
-      `✗ Factory-A (${lang}): ${st} (${rc}) — see Factory-A output for details.`
-    );
+    vscode.window.showWarningMessage(`✗ Factory-A (${lang}): ${st} (${rc}) — see output.`);
   }
 }
 
@@ -336,11 +385,11 @@ async function openOnboarding() {
     await vscode.window.showTextDocument(doc, { preview: false });
   }
   const pick = await vscode.window.showInformationMessage(
-    "Factory-A v0.9.0 — 60-Day Free Preview (no card required). Lock $9.90/mo Founding Rate at incott.dev.",
+    "Factory-A v0.9.1 — 60-Day Free Preview. Download the Runtime & lock $9.90/mo Founding Rate at incott.dev.",
     "Open incott.dev"
   );
   if (pick === "Open incott.dev") {
-    vscode.env.openExternal(vscode.Uri.parse("https://incott.dev"));
+    vscode.env.openExternal(vscode.Uri.parse(DOWNLOAD_URL));
   }
 }
 
