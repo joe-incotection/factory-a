@@ -1,4 +1,4 @@
-# Factory-A Quickstart (v0.8.0)
+# Factory-A Quickstart (v0.9.0)
 
 New to Factory-A? See the full step-by-step checklist in **[ONBOARDING.md](ONBOARDING.md)**.
 
@@ -54,5 +54,5 @@ Add to Claude Code, Codex CLI, Cursor, Antigravity, or Claude Desktop:
 
 ## 5. 60-Day Free Preview & Founding Rate
 
-Factory-A v0.8.0 includes a **60-Day Free Preview** (no card, no auto-charge).
+Factory-A v0.9.0 includes a **60-Day Free Preview** (no card, no auto-charge).
 Register your email at **[https://incott.dev](https://incott.dev)** to lock in the **\$9.90/month Founding Rate** and get notified 14 days before your preview ends.

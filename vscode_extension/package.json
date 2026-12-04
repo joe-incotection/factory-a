@@ -2,7 +2,7 @@
   "name": "factory-a",
   "displayName": "Factory-A — Verified AI Coding",
   "description": "Contract-driven AI coding, multi-language quality gates (Python/JS/TS/Go/Rust/SQL/JSON/YAML), custom plugin SDK, MCP server, and deterministic receipts. 60-Day Free Preview.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "publisher": "i1980200888",
   "icon": "icon.png",
   "license": "SEE LICENSE IN LICENSE",

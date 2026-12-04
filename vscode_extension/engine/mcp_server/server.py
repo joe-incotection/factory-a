@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Factory-A MCP Server (v0.8.0) — deterministic contract gates, multi-language
+"""Factory-A MCP Server (v0.9.0) — deterministic contract gates, multi-language
 quality gates & foreign JSON-stdio bridges, and persistent knowledge graph.
 Works with any MCP client (Claude Code, Claude Desktop, Cursor, Codex CLI,
 Antigravity, ...).

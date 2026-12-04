@@ -1,4 +1,4 @@
-# Factory-A (v0.8.0)
+# Factory-A (v0.9.0)
 
 **Build to a contract. Verify work from humans or AI. Keep the evidence.**
 
@@ -13,7 +13,7 @@ Specs guide the build; deterministic gates check the submitted work. Passing run
 
 ---
 
-## What's New in v0.8.0
+## What's New in v0.9.0
 
 1. **Multi-Language Quality Gates (`gate_plugins/`):**
    - Read-only bounded monorepo discovery (`factory_a_language_discover`) across **Python, JavaScript, TypeScript, Go, Rust, SQL, JSON, and YAML**.
@@ -21,7 +21,7 @@ Specs guide the build; deterministic gates check the submitted work. Passing run
    - **Declarative Plugin Contract v1** ([CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)) — add custom linters/test runners via validated JSON manifests with structured JUnit / Go-JSON test evidence (exit code `0` with zero tests never passes).
 2. **Finite JSON-Stdio Foreign Bridge (`factory_a_language_prepare`):**
    - Hash-bound `json-stdio-v1` bridge for **JavaScript, TypeScript, Go, and Rust** modules so real foreign code executes cleanly inside Factory-A's contract & deterministic wiring verification pipeline.
-3. **GitHub Onboarding Board ([ONBOARDING.md](ONBOARDING.md)) & VS Code Extension v0.8.0:**
+3. **GitHub Onboarding Board ([ONBOARDING.md](ONBOARDING.md)) & VS Code Extension v0.9.0:**
    - New VS Code commands for multi-language discovery, quality checks, MCP setup, and onboarding.
 4. **Commercial 60-Day Free Preview Terms:**
    - Free for **60 days** (no payment card, no automatic charge, no retroactive billing).

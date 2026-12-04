@@ -1,4 +1,4 @@
-# Factory-A Onboarding Board (v0.8.0)
+# Factory-A Onboarding Board (v0.9.0)
 
 Welcome to **Factory-A** — contract-driven AI coding, deterministic verification gates, multi-language quality checks, and portable project memory for every MCP-compatible AI client.
 
@@ -35,7 +35,7 @@ Track your setup step by step:
 - Optional language toolchains (only for the languages you check): `node` (JS), `tsc` (TS), `go` (Go), `cargo` (Rust). Missing toolchains always fail closed as `BLOCKED / TOOLCHAIN_MISSING` — never fake `PASS`.
 
 ### Option A: VS Code Extension (Fastest)
-1. Install **Factory-A — Verified AI Coding** (`i1980200888.factory-a`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a) (or install the `factory-a-0.8.0.vsix` package via **Extensions → Install from VSIX...**).
+1. Install **Factory-A — Verified AI Coding** (`i1980200888.factory-a`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a) (or install the `factory-a-0.9.0.vsix` package via **Extensions → Install from VSIX...**).
 2. Open any project folder in VS Code and press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS).
 3. Run **Factory-A: Discover Languages & Toolchains** or **Factory-A: Show MCP Server Setup**.
 

@@ -1,4 +1,4 @@
-# Factory-A MCP Server Setup (v0.8.0)
+# Factory-A MCP Server Setup (v0.9.0)
 
 Register `python` as the stdio command and the absolute path to `mcp_server/server.py` as its argument. Works with **Claude Code, Claude Desktop, Cursor, Codex CLI, and Antigravity**.
 
@@ -33,5 +33,5 @@ python -m pip install mcp pytest pyyaml jsonschema
 | `worker_kimi` | Delegates tasks to Kimi/Moonshot (requires `MOONSHOT_API_KEY`). |
 
 ## Licensing & Founding Rate
-Factory-A v0.8.0 includes a **60-Day Free Preview** (no card, no auto-charge).
+Factory-A v0.9.0 includes a **60-Day Free Preview** (no card, no auto-charge).
 Register your email at **https://incott.dev** to lock in the **\$9.90/month Founding Rate**.

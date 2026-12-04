@@ -1,8 +1,8 @@
-Factory-A Commercial Software License (v0.8.0+)
+Factory-A Commercial Software License (v0.9.0+)
 Copyright (c) 2026 Incotection. All rights reserved.
 
 This software and accompanying documentation ("Factory-A") are proprietary
-commercial software owned by Incotection. Factory-A v0.8.0 and later releases
+commercial software owned by Incotection. Factory-A v0.9.0 and later releases
 are NOT licensed under the MIT License.
 
 1. 60-DAY FREE PREVIEW
@@ -42,7 +42,7 @@ are NOT licensed under the MIT License.
    Earlier archival commits tagged/published at or before v0.7.1 in public git
    history remain subject to the notice originally published with those
    historical commits. All additions, multi-language gates, plugin contracts,
-   bridges, packaging, and updates from v0.8.0 onward are governed exclusively
+   bridges, packaging, and updates from v0.9.0 onward are governed exclusively
    by this Commercial Software License.
 
 6. DISCLAIMER OF WARRANTY

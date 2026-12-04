@@ -221,7 +221,7 @@ async function showMcpSetup() {
     await vscode.window.showTextDocument(doc, { preview: false });
   } catch (e) {}
   vscode.window.showInformationMessage(
-    "Factory-A MCP (v0.8.0): server.py path copied to clipboard. Paste it into your AI client's " +
+    "Factory-A MCP (v0.9.0): server.py path copied to clipboard. Paste it into your AI client's " +
     "mcpServers config (Claude Code / Desktop / Cursor / Codex / Antigravity)."
   );
 }
@@ -262,7 +262,7 @@ async function discoverLanguages() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.8.0] Discovering languages & toolchains (read-only): ${target}`);
+  output.appendLine(`[Factory-A v0.9.0] Discovering languages & toolchains (read-only): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import discover; print(json.dumps(discover(sys.argv[1]), indent=2))";
   const res = await runGatePluginJson(snippet, [target]);
@@ -305,7 +305,7 @@ async function languageQualityCheck() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.8.0] Running ${lang} quality check (disposable copy): ${target}`);
+  output.appendLine(`[Factory-A v0.9.0] Running ${lang} quality check (disposable copy): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import check; " +
     "print(json.dumps(check(sys.argv[1], sys.argv[2], json.loads(sys.argv[3])), indent=2))";
@@ -336,7 +336,7 @@ async function openOnboarding() {
     await vscode.window.showTextDocument(doc, { preview: false });
   }
   const pick = await vscode.window.showInformationMessage(
-    "Factory-A v0.8.0 — 60-Day Free Preview (no card required). Lock $9.90/mo Founding Rate at incott.dev.",
+    "Factory-A v0.9.0 — 60-Day Free Preview (no card required). Lock $9.90/mo Founding Rate at incott.dev.",
     "Open incott.dev"
   );
   if (pick === "Open incott.dev") {
