@@ -4,3 +4,5 @@
 engine/**
 *.vsix
 .DS_Store
+
+FREE-PREVIEW.txt

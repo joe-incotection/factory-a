@@ -1,4 +1,4 @@
-// Factory-A VS Code Extension v0.9.2 (Thin Shell)
+// Factory-A VS Code Extension v0.9.3 (Thin Shell)
 // Drives the locally installed, licensed Factory-A Runtime — never bundles the engine inside VSIX.
 const vscode = require("vscode");
 const cp = require("child_process");
@@ -58,7 +58,7 @@ function cfg() {
 
 async function promptInstallRuntime(missingDetail) {
   const pick = await vscode.window.showWarningMessage(
-    `Factory-A Runtime not found (${missingDetail}). Install the licensed Factory-A Runtime (60-Day Free Preview) or set 'factory-a.home'.`,
+    `Factory-A Runtime not found (${missingDetail}). Install the licensed Factory-A Runtime or set 'factory-a.home'.`,
     "Download Runtime",
     "Open Settings"
   );
@@ -95,7 +95,7 @@ function runGate(extraArgs, title) {
     const args = ["-B", runGatePy, target, "--profile", profile, ...extraArgs];
     output.clear();
     output.show(true);
-    output.appendLine(`[Factory-A v0.9.2] ${title}`);
+    output.appendLine(`[Factory-A v0.9.3] ${title}`);
     output.appendLine(`$ ${python} run_gate.py ${target} --profile ${profile} ${extraArgs.join(" ")}`);
     output.appendLine("");
 
@@ -153,7 +153,7 @@ async function verify() {
     vscode.window.showInformationMessage("✓ Factory-A: Verified — change passed the gate.");
   } else if (code === 3) {
     vscode.window.showWarningMessage(
-      "Factory-A: active Free Preview or paid license required. Visit incott.dev/factory-a.",
+      "Factory-A: an active license is required. Visit incott.dev/factory-a.",
       "Open incott.dev"
     ).then((p) => { if (p) vscode.env.openExternal(vscode.Uri.parse(DOWNLOAD_URL)); });
   } else if (code > 0) {
@@ -311,7 +311,7 @@ async function discoverLanguages() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.9.2] Discovering languages & toolchains (read-only): ${target}`);
+  output.appendLine(`[Factory-A v0.9.3] Discovering languages & toolchains (read-only): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import discover; print(json.dumps(discover(sys.argv[1]), indent=2))";
   const res = await runGatePluginJson(snippet, [target]);
@@ -356,7 +356,7 @@ async function languageQualityCheck() {
   }
   output.clear();
   output.show(true);
-  output.appendLine(`[Factory-A v0.9.2] Running ${lang} quality check (disposable copy): ${target}`);
+  output.appendLine(`[Factory-A v0.9.3] Running ${lang} quality check (disposable copy): ${target}`);
   const snippet =
     "import json, sys; from gate_plugins import check; " +
     "print(json.dumps(check(sys.argv[1], sys.argv[2], json.loads(sys.argv[3])), indent=2))";
@@ -385,7 +385,7 @@ async function openOnboarding() {
     await vscode.window.showTextDocument(doc, { preview: false });
   }
   const pick = await vscode.window.showInformationMessage(
-    "Factory-A v0.9.2 — 60-Day Free Preview. Download the Runtime & lock $9.90/mo Founding Rate at incott.dev.",
+    "Factory-A v0.9.3 — Download the Windows Runtime and manage your license at incott.dev.",
     "Open incott.dev"
   );
   if (pick === "Open incott.dev") {
