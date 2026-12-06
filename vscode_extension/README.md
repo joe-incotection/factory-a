@@ -1,4 +1,4 @@
-# Factory-A — Verified AI Coding (v0.9.3)
+# Factory-A — Verified AI Coding (v0.9.4)
 
 **AI writes. Humans write. Factory-A verifies.**
 
@@ -26,3 +26,7 @@ This VS Code extension is the thin editor surface for your locally installed **F
 - **100% Local Execution:** Source code and reports never leave your machine.
 - **Website & Downloads:** https://incott.dev/factory-a/
 - **GitHub & Onboarding:** https://github.com/joe-incotection/factory-a
+
+## Custom AI Workers
+
+See [Worker setup](WORKER_SETUP.md) and [example routes](workers.example.yaml).

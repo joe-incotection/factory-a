@@ -1,0 +1,15 @@
+# Built-in compatibility routes. Set FACTORY_WORKER_CONFIG to use your own file.
+worker_broker:
+  routing_strategy: priority_fallback
+  fallback_on: []
+  workers:
+    - id: deepseek
+      base_url: https://api.deepseek.com/v1
+      api_key_env: DEEPSEEK_API_KEY
+      model: deepseek-chat
+      temperature: 0.2
+    - id: kimi
+      base_url: https://api.moonshot.ai/v1
+      api_key_env: MOONSHOT_API_KEY
+      model: kimi-k2.7-code
+      temperature: 1.0

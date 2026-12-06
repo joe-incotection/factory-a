@@ -2,7 +2,7 @@
   "name": "factory-a",
   "displayName": "Factory-A — Verified AI Coding",
   "description": "Thin-shell VS Code surface for Factory-A Runtime: multi-language quality gates, deterministic contract verification, MCP setup, and Gate-C receipts. 60-Day Free Preview.",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "publisher": "i1980200888",
   "icon": "icon.png",
   "license": "SEE LICENSE IN LICENSE",
