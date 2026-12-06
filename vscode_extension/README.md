@@ -2,7 +2,7 @@
 
 **AI writes. Humans write. Factory-A verifies.**
 
-This VS Code extension is the thin editor surface for your locally installed **Factory-A Runtime** (33-tool MCP Control Plane, Multi-Language Quality Gates, Declarative Plugin SDK v1, JSON-stdio foreign bridges, compiled Micro-PAL native policy, and Gate-C receipts).
+This VS Code extension is the thin editor surface for your locally installed **Factory-A Runtime** (35-tool MCP Control Plane, Multi-Language Quality Gates, Declarative Plugin SDK v1, JSON-stdio foreign bridges, compiled Micro-PAL native policy, and Gate-C receipts).
 
 > **60-Day Free Preview — No Card Required**
 > Download the licensed Factory-A Runtime at **[https://incott.dev/factory-a](https://incott.dev/factory-a/)** (free for 60 days, no automatic billing). Continue in Month 3+ at the **\$9.90/month Founding Rate**.

@@ -20,7 +20,7 @@ This public repository hosts:
 - The **Thin-Shell VS Code Extension** (`vscode_extension/`, ~52 KB)
 - Worked **Smart Spec & Golden Contract templates** (`examples/`, `prompts/`, `FACTORY_A_START_HERE.md`)
 
-The licensed **Factory-A Windows Preview Runtime** (33-tool MCP Control Plane, 4-engine AIEL-T, Gate-C Vault, compiled Micro-PAL `pal_gate.dll`, and `fca_access` Ed25519 license admission) is distributed as a signed per-user Windows package at **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**.
+The licensed **Factory-A Windows Preview Runtime** (35-tool MCP Control Plane, 4-engine AIEL-T, Gate-C Vault, compiled Micro-PAL `pal_gate.dll`, and `fca_access` Ed25519 license admission) is distributed as a signed per-user Windows package at **[https://incott.dev/factory-a/](https://incott.dev/factory-a/)**.
 
 ---
 

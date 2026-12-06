@@ -31,7 +31,7 @@ Welcome to **Factory-A** — the contract-driven AI verification control plane f
 
 ---
 
-## Step 2 — Connect Your AI Client (33 MCP Tools)
+## Step 2 — Connect Your AI Client (35 MCP Tools)
 
 Open `%LOCALAPPDATA%\Factory-A-Preview\mcp-config.json` and merge the `factory-a` block into your AI client config:
 
@@ -51,7 +51,7 @@ Key tool groups exposed by the licensed Runtime:
 - **Production Job Pipeline (8):** `factory_a_production_guide`, `factory_a_spec_check`, `factory_a_rework_plan`, `factory_a_job_open`, `factory_a_job_approve`, `factory_a_job_submit`, `factory_a_job_status`, `factory_a_job_brief`
 - **Safety & Mutation Gates (7):** `action_gate_check` (native `pal_gate.dll`), `action_gate_compile`, `factory_a_mutation_check`, `factory_a_run_gate`, `factory_a_demo_native_verify`, `factory_a_check_graph`, `factory_a_submit_reviewed_project`
 - **Memory & Governance (5):** `memory_map_pack`, `memory_map_validate`, `memory_map_save`, `memory_gate_status`, `memory_gate_install`
-- **Workers & Handoff (6):** `worker_deepseek`, `worker_kimi`, `worker_write`, `handoff_post`, `handoff_inbox`, `handoff_update`
+- **Workers & Handoff (8):** `worker_list`, `worker_run`, `worker_deepseek`, `worker_kimi`, `worker_write`, `handoff_post`, `handoff_inbox`, `handoff_update`
 
 ---
 
@@ -59,6 +59,7 @@ Key tool groups exposed by the licensed Runtime:
 
 - **Multi-language coverage & honest limits:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
 - **Author custom declarative plugins (JSON Contract v1):** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
+- **Configure custom OpenAI-compatible AI Workers:** [WORKER_SETUP.md](WORKER_SETUP.md) (`workers.example.yaml`)
 - **Worked spec-pack templates:** See `examples/safe_stats/` and `FACTORY_A_START_HERE.md`.
 
 ---
