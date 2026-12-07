@@ -1,4 +1,4 @@
-# Factory-A Onboarding Board (v0.9.4)
+# Factory-A Onboarding Board (v0.9.5)
 
 Welcome to **Factory-A** — the contract-driven AI verification control plane for **Claude Code, Codex CLI, Cursor, and Antigravity**.
 
@@ -12,9 +12,9 @@ Welcome to **Factory-A** — the contract-driven AI verification control plane f
 
 | Step | Goal | Time | Status |
 | --- | --- | --- | --- |
-| **1. Install Runtime** | Extract `Factory-A-Windows-0.9.4.zip` and run `Install.cmd` | 2 min | `[ ]` |
+| **1. Install Runtime** | Extract `Factory-A-Windows-0.9.5.zip` and run `Install.cmd` | 2 min | `[ ]` |
 | **2. Connect MCP** | Paste generated `mcp-config.json` into Claude / Codex / Cursor / Antigravity | 1 min | `[ ]` |
-| **3. Install VS Code Shell** | Install `i1980200888.factory-a` (`v0.9.4`) from VS Code Marketplace | 30 sec | `[ ]` |
+| **3. Install VS Code Shell** | Install `i1980200888.factory-a` (`v0.9.5`) from VS Code Marketplace | 30 sec | `[ ]` |
 | **4. Run First Check** | Run `factory_a_language_discover` + `factory_a_language_check` on your workspace | 1 min | `[ ]` |
 | **5. Lock Founding Rate** | Register your email at [https://incott.dev/factory-a/#waitlist](https://incott.dev/factory-a/#waitlist) | 30 sec | `[ ]` |
 
@@ -23,7 +23,7 @@ Welcome to **Factory-A** — the contract-driven AI verification control plane f
 ## Step 1 — Install the Licensed Factory-A Runtime (Windows x64)
 
 1. Prerequisite: **Python 3.11 x64** on Windows.
-2. Download `Factory-A-Windows-0.9.4.zip` from **[GitHub Releases](https://github.com/joe-incotection/factory-a/releases/tag/v0.9.4)** and extract it.
+2. Download `Factory-A-Windows-0.9.5.zip` from **[GitHub Releases](https://github.com/joe-incotection/factory-a/releases/tag/v0.9.5)** and extract it.
 3. Run `Install.cmd` (no Administrator required):
    - Verifies package SHA-256 hashes against `MANIFEST.json`.
    - Installs into `%LOCALAPPDATA%\Factory-A-Preview` with an isolated `.venv` using bundled offline wheels.
@@ -60,6 +60,7 @@ Key tool groups exposed by the licensed Runtime:
 - **Multi-language coverage & honest limits:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
 - **Author custom declarative plugins (JSON Contract v1):** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
 - **Configure custom OpenAI-compatible AI Workers:** [WORKER_SETUP.md](WORKER_SETUP.md) (`workers.example.yaml`)
+- **Save orchestrator tokens automatically (2-Layer Lock):** Paste the 1-line **First-Run Worker Self-Memo Prompt** from [WORKER_SETUP.md](WORKER_SETUP.md) once per repo so your main AI verifies `worker_list` and appends Factory-A worker rules to its own native `.md` (`CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`).
 - **Worked spec-pack templates:** See `examples/safe_stats/` and `FACTORY_A_START_HERE.md`.
 
 ---

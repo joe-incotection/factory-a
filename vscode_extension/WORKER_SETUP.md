@@ -36,3 +36,11 @@ enabled endpoint on that response. Explicit aliases always stay on that
 route. Failed auth, redirects, network timeouts and truncated responses do
 not trigger fallback. The writer requires a nonempty response with
 `finish_reason: stop`.
+
+## 2-Layer Token-Saver Lock (First-Run Prompt)
+
+Factory-A v0.9.5 broadcasts protocol-level MCP instructions on startup. Once per repository, paste this prompt into your AI client (Antigravity, Claude, Codex, or Cursor) so the orchestrator verifies your Worker route and appends a concise reminder into its own native project rule file (`CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`) without overwriting existing rules:
+
+```text
+Call Factory-A worker_list to verify my configured Workers, then append a concise "## Factory-A Worker & Gate Rules" reminder to this project's native agent .md file (CLAUDE.md / AGENTS.md / GEMINI.md, preserving all existing content) so future sessions delegate bulk code writing to worker_write / worker_run by default and verify outputs through Factory-A gates.
+```
