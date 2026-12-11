@@ -1,5 +1,31 @@
 # Configure Factory-A Workers
 
+## Start here on any desktop MCP client
+
+Factory-A uses the same Worker API settings across IDEs and desktop clients
+running under one Windows account. Connect Factory-A MCP, then ask your agent
+to check `worker_list`. It will report whether an enabled Worker has a key.
+If unavailable, the result includes setup and skip instructions. Worker API is
+optional; you can continue with your host's agent.
+
+To store a key locally, open a terminal and run the Python used by your MCP
+installation with `mcp_server/worker_credentials.py`:
+
+```text
+python <Factory-A-folder>/mcp_server/worker_credentials.py upsert --id my-worker --base-url https://your-endpoint/v1 --model your-model --index 0 --key-stdin
+```
+
+Replace the endpoint/model with the values provided by your API service. The
+terminal asks for the key with input hidden. It stores it in Windows Credential
+Manager. Do not paste keys into chat or put them in source files. Run `list`
+to inspect aliases, `remove --id my-worker` to remove one, or `skip` to leave
+settings alone. `--preset <existing-route-id>` copies an existing endpoint/model.
+
+The shared file is `%LOCALAPPDATA%/Factory-A/workers.yaml`. Each call reloads
+that file. Explicit `FACTORY_WORKER_CONFIG` overrides it. When neither exists,
+Factory-A reads its packaged compatibility routes. Agents can help with endpoint,
+model and config paths; the user supplies the secret locally.
+
 Each MCP host can use its own Worker routes. Copy the bundled
 `mcp_server/workers.yaml` to a folder you manage and set
 `FACTORY_WORKER_CONFIG` in your MCP launcher environment to the absolute
@@ -44,3 +70,7 @@ Factory-A v0.9.5 broadcasts protocol-level MCP instructions on startup. Once per
 ```text
 Call Factory-A worker_list to verify my configured Workers, then append a concise "## Factory-A Worker & Gate Rules" reminder to this project's native agent .md file (CLAUDE.md / AGENTS.md / GEMINI.md, preserving all existing content) so future sessions delegate bulk code writing to worker_write / worker_run by default and verify outputs through Factory-A gates.
 ```
+
+
+
+
