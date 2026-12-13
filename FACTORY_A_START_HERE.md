@@ -1,5 +1,12 @@
 # FACTORY-A — START HERE (read this, then act as the Master)
 
+## The specification is the product blueprint
+
+The specification is the product blueprint; code is built from that blueprint.
+
+Read applicable standards and the current specs of related systems. Design the Master Spec and detailed module P-SPECs before coding. Align producer/consumer I/O, identities, units, states, errors, and dependencies before wiring code. Use configured Workers for bounded modules, and verify actual behavior through Factory-A. Keep the approved Master stable, reuse valid review, and version affected contracts when requirements change. Keep module quality and native receipts separate from integration evidence; Worker completion is not PASS. Structural schema validation alone does not prove semantic completeness. Implement and test modules in phases on the shared design.
+
+
 > Paste/point any fresh AI at this ONE file. After reading it the AI is "Factory-A-aware" and can run
 > the whole pipeline. No separate folder, no special button needed — just: *"Read FACTORY_A_START_HERE.md
 > and act as my Master."* (Self-host/dev mode: the AI reads these files locally. In the sold product the

@@ -1,4 +1,13 @@
-# Factory-A (v0.9.6)
+# Factory-A (v0.9.7)
+
+## The specification is the product blueprint
+
+The specification is the product blueprint; code is built from that blueprint.
+
+Read applicable standards and the current specs of related systems. Design the Master Spec and detailed module P-SPECs before coding. Align producer/consumer I/O, identities, units, states, errors, and dependencies before wiring code. Use configured Workers for bounded modules, and verify actual behavior through Factory-A. Keep the approved Master stable, reuse valid review, and version affected contracts when requirements change. Keep module quality and native receipts separate from integration evidence; Worker completion is not PASS. Structural schema validation alone does not prove semantic completeness. Implement and test modules in phases on the shared design.
+
+Read the [production guide](PRODUCTION_GUIDE.md) before working on a project.
+
 
 **AI writes. Humans write. Factory-A verifies.**
 
@@ -6,7 +15,7 @@ Contract-driven AI coding control plane, multi-language quality gates (Python, J
 
 - **Product & Runtime Download:** https://incott.dev/factory-a/
 - **Onboarding Board:** [ONBOARDING.md](ONBOARDING.md)
-- **VS Code Marketplace (Thin Shell v0.9.6):** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
+- **VS Code Marketplace:** [Factory-A — Verified AI Coding](https://marketplace.visualstudio.com/items?itemName=i1980200888.factory-a)
 - **Multi-Language Gates & Bridges:** [LANGUAGE_GATES.md](LANGUAGE_GATES.md)
 - **Declarative Plugin SDK v1:** [CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)
 - **License:** [Commercial Software License — 60-Day Free Preview → \$9.90/mo Founding Rate](LICENSE) (see [FREE-PREVIEW.txt](FREE-PREVIEW.txt))
@@ -27,12 +36,12 @@ The licensed **Factory-A Windows Preview Runtime** (36-tool MCP Control Plane, 4
 ## Quick Start (3 Steps)
 
 1. **Install the Licensed Factory-A Runtime** (60-Day Free Preview, no card required):
-   - Download `Factory-A-Windows-0.9.6.zip` from **[GitHub Releases](https://github.com/joe-incotection/factory-a/releases/tag/v0.9.6)**, extract, and run `Install.cmd`.
+   - Download `Factory-A-Windows-0.9.7.zip` from **[GitHub Releases](https://github.com/joe-incotection/factory-a/releases/tag/v0.9.7)**, extract, and run `Install.cmd`.
    - Installs cleanly into `%LOCALAPPDATA%\Factory-A-Preview` with an isolated Python 3.11 `.venv` and offline wheels (zero global pip changes).
 2. **Connect Your AI Client (MCP):**
    - Copy the generated `mcp-config.json` (Claude Code, Codex CLI, Cursor, Antigravity) or `vscode-mcp.json` into your client and reconnect.
-3. **Install the VS Code Extension (`v0.9.6`):**
-   - Install `i1980200888.factory-a` from the VS Code Marketplace and run **Factory-A: Discover Languages & Toolchains**.
+3. **Install the VS Code Extension (`v0.9.7`):**
+   - Download [factory-a-0.9.7.vsix](https://github.com/joe-incotection/factory-a/releases/download/v0.9.7/factory-a-0.9.7.vsix) and use VS Code **Install from VSIX**, then run **Factory-A: Discover Languages & Toolchains**. Marketplace updates are published separately.
 
 See **[ONBOARDING.md](ONBOARDING.md)** for the full step-by-step checklist and **[CREATE_GATE_PLUGIN.md](CREATE_GATE_PLUGIN.md)** to author custom plugins.
 

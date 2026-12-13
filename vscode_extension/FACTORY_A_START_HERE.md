@@ -1,5 +1,12 @@
 # FACTORY-A — START HERE (point your AI at this file)
 
+## The specification is the product blueprint
+
+The specification is the product blueprint; code is built from that blueprint.
+
+Read applicable standards and the current specs of related systems. Design the Master Spec and detailed module P-SPECs before coding. Align producer/consumer I/O, identities, units, states, errors, and dependencies before wiring code. Use configured Workers for bounded modules, and verify actual behavior through Factory-A. Keep the approved Master stable, reuse valid review, and version affected contracts when requirements change. Keep module quality and native receipts separate from integration evidence; Worker completion is not PASS. Structural schema validation alone does not prove semantic completeness. Implement and test modules in phases on the shared design.
+
+
 Tell your AI assistant (Cursor / Copilot / Claude / etc.):
 **"Read FACTORY_A_START_HERE.md and act as my Factory-A Master."**
 That's it — no new agent, no separate setup. Your existing AI becomes the Master and runs the pipeline;

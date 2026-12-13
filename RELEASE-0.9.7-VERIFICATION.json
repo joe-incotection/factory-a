@@ -1,0 +1,48 @@
+{
+  "version": "0.9.7",
+  "scope": "Guidance and release packaging; no new verification-engine certification claim",
+  "canonical_mcp": {
+    "mcp_tools": 36,
+    "instructions_verified": true,
+    "blueprint_instructions_and_all_tool_descriptions": true,
+    "discover_status": "OK",
+    "js_check_status": "PASS",
+    "c_check_status": "PASS"
+  },
+  "installed_windows": {
+    "status": "PASS",
+    "version": "0.9.7",
+    "offline_install": true,
+    "authorization_mode": "local_workspace",
+    "fca_access_present": true,
+    "pal_gate_dll_present": true,
+    "mcp_tools": 36,
+    "instructions_verified": true,
+    "blueprint_instructions_and_all_tool_descriptions": true,
+    "discover_status": "OK",
+    "js_check_status": "PASS",
+    "c_check_status": "PASS"
+  },
+  "vsix": {
+    "status": "PASS",
+    "version": "0.9.7",
+    "files": 28,
+    "blueprint_starter": true,
+    "blueprint_production_guide": true,
+    "engine_bundled": false,
+    "sha256": "8b823f05d8e7d08c32491d06ba4e8dfb84eaed3485c9a9e71b7e80cf68f41678"
+  },
+  "engine": {
+    "status": "PASS",
+    "production_implementation_sha256": "2b7c3de575a25da2841f646e346b1a78f20e177e41acf3fc09097558ade29083",
+    "verification_engine_sha256": "d8152e10a6742d249823dc5e0d05a4eeb0e92ca5730780a64f7fe791f7d47671",
+    "production_config_unchanged": true,
+    "licensing_unchanged": true,
+    "note": "Portable native-policy provenance manifest is sanitized by the unchanged packaging recipe; local engine/implementation pins are unchanged."
+  },
+  "landing_local": {
+    "http_passed": 6,
+    "browser_layouts_passed": 3
+  },
+  "marketplace_publication": "Owner handles separately"
+}

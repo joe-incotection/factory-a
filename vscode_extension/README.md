@@ -1,4 +1,4 @@
-# Factory-A — Verified AI Coding (v0.9.6)
+# Factory-A — Verified AI Coding (v0.9.7)
 
 **AI writes. Humans write. Factory-A verifies.**
 
